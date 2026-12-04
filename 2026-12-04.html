@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>arXiv 每日精选 — 2026-12-04</title>
+<style>
+:root {
+    --bg:#fafaf8; --card-bg:#ffffff; --text:#2c2c2c; --text-secondary:#666;
+    --accent:#2563eb; --accent-light:#eff6ff; --border:#e5e7eb;
+    --tag-bg:#f3f4f6; --tag-text:#4b5563;
+    --must:#dc2626; --s7:#d97706; --s6:#059669; --s5:#6b7280;
+    --shadow:0 1px 3px rgba(0,0,0,0.08); --radius:8px;
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:"SF Mono","Fira Code","Cascadia Code","Consolas",monospace;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-sans); background:var(--bg); color:var(--text);
+       line-height:1.7; -webkit-font-smoothing:antialiased; }
+.cover { max-width:800px; margin:64px auto 48px; text-align:center; padding:0 24px; }
+.cover .badge { display:inline-block; background:var(--accent); color:#fff; font-size:13px;
+    font-weight:600; letter-spacing:.08em; padding:6px 20px; border-radius:100px; margin-bottom:24px; }
+.cover h1 { font-size:36px; font-weight:700; margin-bottom:8px; color:#111; }
+.cover .date { font-size:18px; color:var(--text-secondary); margin-bottom:32px; }
+.stats { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.stat-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px 32px; min-width:140px; box-shadow:var(--shadow); }
+.stat-card .num { font-size:32px; font-weight:700; color:var(--accent); }
+.stat-card .label { font-size:13px; color:var(--text-secondary); margin-top:4px; }
+.cover .src { margin-top:20px; font-size:13px; color:var(--text-secondary); }
+.toc-section { max-width:800px; margin:0 auto 40px; padding:0 24px; }
+.toc-section h2 { font-size:20px; font-weight:700; color:#111; margin-bottom:8px;
+    padding-bottom:8px; border-bottom:2px solid var(--border); }
+.toc-group { font-size:13px; font-weight:600; color:var(--text-secondary); letter-spacing:.06em; margin:16px 0 10px; }
+.toc-group .en { font-weight:400; margin-left:6px; letter-spacing:.1em; }
+.toc-list { display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; list-style:none; }
+.toc-list li { font-size:14px; line-height:1.6; }
+.toc-list a { color:var(--accent); text-decoration:none; display:flex; align-items:baseline; gap:6px; }
+.toc-list a:hover { text-decoration:underline; }
+.toc-list .toc-num { font-family:var(--font-mono); font-size:12px; color:var(--text-secondary);
+    min-width:28px; flex-shrink:0; }
+.papers { max-width:800px; margin:0 auto 16px; padding:0 24px; }
+.sec-head { max-width:800px; margin:48px auto 16px; padding:0 24px; }
+.sec-head h2 { font-size:20px; font-weight:700; color:#111; padding-bottom:8px; border-bottom:2px solid var(--border); }
+.sec-head .sub { font-size:13px; color:var(--text-secondary); margin-top:6px; }
+.paper-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
+    margin-bottom:16px; box-shadow:var(--shadow); overflow:hidden; }
+.paper-card summary { padding:20px 24px; cursor:pointer; list-style:none; display:flex;
+    align-items:flex-start; gap:12px; user-select:none; }
+.paper-card summary::-webkit-details-marker { display:none; }
+.paper-card summary::before { content:"▶"; font-size:11px; color:var(--text-secondary);
+    flex-shrink:0; margin-top:5px; transition:transform .2s; display:inline-block; }
+.paper-card[open] summary::before { transform:rotate(90deg); }
+.paper-card .card-body { flex:1; min-width:0; }
+.paper-card .card-num { font-family:var(--font-mono); font-size:12px; color:var(--text-secondary); margin-bottom:4px; }
+.paper-card .card-title { font-size:16px; font-weight:600; color:#111; margin-bottom:4px; line-height:1.5; }
+.paper-card .card-title-cn { font-size:14px; font-weight:500; color:var(--text); margin-bottom:4px; }
+.paper-card .card-authors { font-size:13px; color:var(--text-secondary); margin-bottom:4px; }
+.paper-card .card-oneline { font-size:13px; color:var(--text-secondary); }
+.paper-card .c-side { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; padding-top:2px; }
+.score { font-size:12px; font-weight:700; border:1px solid currentColor; border-radius:100px;
+    padding:1px 10px; background:#fff; }
+.s8 { color:var(--must); } .s7 { color:var(--s7); } .s6 { color:var(--s6); } .s5 { color:var(--s5); }
+.must { background:var(--must); color:#fff; font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px; }
+.rel { font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px; border:1px solid currentColor; }
+.rel-collision { color:var(--must); } .rel-neighbor { color:var(--s7); } .rel-field { color:var(--s5); }
+.kw { font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px;
+    border:1px solid var(--accent); color:var(--accent); }
+.paper-card.collision { border-left:3px solid var(--must); }
+.paper-card .detail { padding:0 24px 24px; border-top:1px solid var(--border); }
+.paper-card .detail h4 { font-size:14px; font-weight:600; color:var(--accent); margin:20px 0 8px; }
+.paper-card .detail p { font-size:14px; color:var(--text); line-height:1.8; margin-bottom:12px; }
+.detail .action-box { background:#fef2f2; border:1px solid #fecaca; border-radius:var(--radius);
+    padding:10px 14px; margin:12px 0; font-size:13.5px; }
+.abs-details { margin:14px 0 4px; border:1px dashed var(--border); border-radius:var(--radius); padding:8px 14px; }
+.abs-details summary { font-size:12.5px; color:var(--text-secondary); cursor:pointer; padding:0; display:block; border:none; }
+.abs-details summary::before { content:""; }
+.abs-details p { font-size:13px; color:var(--text-secondary); margin-top:8px; }
+.src-link { margin-top:16px; font-size:13px; color:var(--text-secondary); }
+.src-link a { color:var(--accent); text-decoration:none; }
+.radar-note { max-width:800px; margin:0 auto 24px; padding:0 24px; font-size:13px; color:var(--text-secondary); }
+.archives { max-width:800px; margin:24px auto 0; padding:0 24px; }
+.archives-inner { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:20px 24px; text-align:center; }
+.archives h3 { font-size:15px; font-weight:600; color:#111; margin-bottom:14px; }
+.arc-list { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.arc-item { display:inline-block; font-size:14px; padding:8px 16px; border-radius:100px;
+    text-decoration:none; color:var(--accent); background:var(--accent-light); border:1px solid #dbeafe; }
+a.arc-item:hover { background:#dbeafe; }
+.arc-item.arc-current { color:#fff; background:var(--accent); border-color:var(--accent); font-weight:600; }
+.arc-count { font-size:12px; color:var(--text-secondary); margin-left:6px; font-weight:400; }
+.arc-item.arc-current .arc-count { color:#bfdbfe; }
+.footer { text-align:center; padding:40px 24px; font-size:13px; color:var(--text-secondary); }
+.footer a { color:var(--accent); text-decoration:none; }
+@media (max-width:600px) {
+    .toc-list { grid-template-columns:1fr; }
+    .cover h1 { font-size:26px; }
+    .stats { gap:8px; }
+    .stat-card { padding:14px 20px; min-width:100px; }
+    .stat-card .num { font-size:24px; }
+    .paper-card summary { padding:16px 18px; }
+    .paper-card .detail { padding:0 18px 18px; }
+}
+</style>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'summary', 'details'] },
+  startup: { ready() {
+      MathJax.startup.defaultReady();
+      document.querySelectorAll('details.paper-card').forEach(function(el) {
+        el.addEventListener('toggle', function() {
+          if (el.open) { MathJax.typesetPromise([el.querySelector('.detail')]); }
+        });
+      });
+  } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+<header class="cover">
+  <div class="badge">GR-QC · HEP-TH · ASTRO-PH.CO</div>
+  <h1>arXiv 每日精选</h1>
+  <p class="date">2026年12月04日</p>
+  <div class="stats">
+    <div class="stat-card"><div class="num">3</div><div class="label">核心精读 · ⭐1 必读</div></div>
+    <div class="stat-card"><div class="num">9</div><div class="label">领域动态</div></div>
+    <div class="stat-card"><div class="num">2</div><div class="label">名词推荐</div></div>
+  </div>
+  <p class="src">来源：gr-qc 30 · hep-th 43 · astro-ph.CO 12　·　按 Rao 的研究画像匹配</p>
+</header>
+
+<section class="toc-section">
+  <h2>📋 目录</h2>
+  <p class="toc-group">核心精读<span class="en">CORE</span></p>
+  <ol class="toc-list"><li><a href="#paper-1"><span class="toc-num">01.</span>带余标架—自旋联络对的远平行引力中标量场Klein-Gordon量子化</a></li><li><a href="#paper-2"><span class="toc-num">02.</span>来自复制虫洞的纠缠不对称性</a></li><li><a href="#paper-3"><span class="toc-num">03.</span>空间协变引力的标量—张量理论：类空梯度扇区</a></li></ol>
+  <p class="toc-group">领域动态<span class="en">FIELD RADAR</span></p><ol class="toc-list"><li><a href="#radar-1"><span class="toc-num">R1</span>Seiberg-Witten 映射诱导的引力背景中的非交换效应</a></li><li><a href="#radar-2"><span class="toc-num">R2</span>全息纠缠的 species 尺度控制与 island 计算</a></li><li><a href="#radar-3"><span class="toc-num">R3</span>柱对称黑洞的对偶不变形变</a></li><li><a href="#radar-4"><span class="toc-num">R4</span>后 DESI 时代的暗能量诊断：从有效动力学到多探针一致性检验</a></li><li><a href="#radar-5"><span class="toc-num">R5</span>同能量、不同命运：引力波相位移动暴胀阈值</a></li><li><a href="#radar-6"><span class="toc-num">R6</span>单模引力的粒子产生与动力学暗能量特征能标及其对原初黑洞蒸发的启示</a></li><li><a href="#radar-7"><span class="toc-num">R7</span>用超导电路模拟探测暴胀的量子本性</a></li><li><a href="#radar-8"><span class="toc-num">R8</span>DESI时代的原初黑洞与渐隐暗扇区</a></li><li><a href="#radar-9"><span class="toc-num">R9</span>大质量中微子与涌现暗能量在DESI DR2下的相遇</a></li></ol>
+  <p class="toc-group">名词推荐<span class="en">KEYWORD PICKS</span></p><ol class="toc-list"><li><a href="#kw-1"><span class="toc-num">K1</span>相对论平均能模拟暗能量吗？Buchert 标度宇宙中的光传播与晚期检验</a></li><li><a href="#kw-2"><span class="toc-num">K2</span>用运动学 Sunyaev-Zel'dovich 效应与快速射电暴追踪重子</a></li></ol>
+</section>
+
+<div class="papers">
+<details class="paper-card" id="paper-1">
+<summary>
+  <div class="card-body">
+    <div class="card-num">#1 · arXiv:2612.04636 · gr-qc · hep-th · math-ph · math.MP</div>
+    <div class="card-title">Toward Klein-Gordon Quantization in Teleparallel Gravity with a Coframe-Spin-Connection Pair</div>
+    <div class="card-title-cn">带余标架—自旋联络对的远平行引力中标量场Klein-Gordon量子化</div>
+    <div class="card-authors">Alexandre Landry</div>
+    <div class="card-oneline">💡 作者在余标架+平坦洛伦兹自旋联络的远平行几何上建立协变Klein-Gordon量子化，发现同一度规的不同远平行实现给出不同标量动力学与视界行为。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s8">9.0</span>
+    <span class="must">必读</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4>
+  <p>远平行引力中，度规等价并不等于联络等价：同一度规可由不同余标架—自旋联络对实现，而标量场与挠率的非最小耦合会放大这种差异。此前标量场量子化多沿用度规或曲率语言，缺少在远平行几何上系统构造自伴算符、分类挠率不变量耦合、并给出协变相空间与Hadamard态的工作，因此“远平行实现是否影响量子场论”这一问题尚未被系统回答。
+作者以不变体积测度定义形式自伴标量算符，对宇称偶的不可约挠率不变量与边界项耦合做完整分类，区分出曲率等价扇区与共形协变扇区；一般标量—挠率作用给出余标架、联络、标量三组独立方程，并显式分解耦合动能矩阵及其初级退化条件。固定背景量子论用协变辛结构、因果传播子与Hadamard态表述；平直度规上的含时挠率给出可精确求解的粒子产生模型，包括非平凡的透明剖面。半经典反作用产生高阶挠率抵消项、共形反常贡献与非局域真空极化；Schwarzschild度规的两种远平行实现呈现不同视界行为，Painlevé-Gullstrand实现下得到无质量标量谱稳定性的精确阈值。</p>
+  <h4>评价</h4>
+  <p>【创新点】首次把“度规等价≠远平行等价≠量子场等价”这一命题落到可计算层面：同一Schwarzschild度规的两种远平行实现给出不同视界行为，并在Painlevé-Gullstrand实现下给出无质量标量谱稳定性的精确阈值，这是纯度规语言看不到的。
+【局限性】固定背景量子化依赖Hadamard态存在性假设，未讨论一般含时挠率背景下的幺正性与背反应自洽性；动能矩阵退化条件只到初级约束层面，次级约束与强耦合未展开；宇宙学与McVittie应用仅为示例性说明，未给出定量谱。
+【对 Rao 的意义】直接落在修正引力等价表述与曲时空QFT两条主线的交叉处：联络分支意识（规则/不规则）与标量场量子化被放进同一框架，可与P1的NYTG不规则联络标量—张量纠缠对照，也可为P3的视界熵有限波长响应提供远平行侧的传播子与Hadamard态工具。</p>
+  <h4>🎓 Rao 可以学到什么</h4>
+  <p>可借用其“不变体积测度下的形式自伴算符”构造，这是把标量内积写对的关键；注意远平行约定差异——自旋联络平坦且纯规范，挠率张量与边界项（类Gibbons-Hawking-York）的符号约定与度规语言不同，比较熵或作用量时须先对齐。动能矩阵初级退化条件与P2中f(Q)允许变分讨论同构，可迁移。</p>
+  <h4>💡 推荐课题</h4>
+  <p>课题1（接P1）：在NYTG不规则联络背景上，用本文的余标架—自旋联络对分类法写出标量场非最小耦合的宇称偶/奇扇区，第一步计算是构造该背景下的形式自伴算符并检查动能矩阵是否退化，判断是否存在额外传播模式。课题2（接P3）：取Painlevé-Gullstrand实现的Schwarzschild远平行背景，计算标量场相对熵对视界熵的有限波长响应，第一步是写出该背景的Hadamard态短距展开系数。</p>
+  <details class="abs-details"><summary>英文摘要原文</summary><p>arXiv:2612.04636v1 Announce Type: new Abstract: We develop a covariant formulation of Klein-Gordon quantization on teleparallel geometries described by a coframe and a flat Lorentz spin connection. The formally self-adjoint scalar operator is constructed with respect to the invariant volume measure, and its parity-even nonminimal couplings to the irreducible torsion invariants and the boundary term are classified. We identify the curvature-equivalent and conformally covariant sectors and establish how inequivalent teleparallel realizations of the same metric can produce distinct scalar dynamics. A general scalar-torsion action yields independent coframe, connection, and scalar equations, together with an explicit decomposition of the coupled kinetic matrix and its primary degeneracy conditions. The fixed-background quantum theory is formulated through the covariant symplectic structure, causal propagators, and Hadamard states. Time-dependent torsion on a flat metric provides exactly solvable particle-production models, including nontrivial transparent profiles. Scalar-induced semiclassical corrections generate higher-order torsion counterterms, conformal-anomaly contributions, and nonlocal vacuum-polarization interactions. Applications to homogeneous cosmologies, spherically symmetric geometries, and generalized McVittie backgrounds illustrate the resulting framework. In particular, two teleparallel realizations of the Schwarzschild metric exhibit different horizon behaviour, and an exact massless scalar spectral stability threshold is obtained for the Painlev\'e-Gullstrand realization. These results establish a framework for scalar quantum fields and their semiclassical backreaction in teleparallel gravity, distinguishing metric equivalence from teleparallel and quantum-field equivalence.</p></details>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.04636" target="_blank" rel="noopener">arXiv:2612.04636</a></p>
+</div>
+</details>
+<details class="paper-card" id="paper-2">
+<summary>
+  <div class="card-body">
+    <div class="card-num">#2 · arXiv:2612.04492 · hep-th · cond-mat.stat-mech · gr-qc · quant-ph</div>
+    <div class="card-title">Entanglement asymmetry from replica wormholes</div>
+    <div class="card-title-cn">来自复制虫洞的纠缠不对称性</div>
+    <div class="card-authors">Francesco Benini, Ohad Mamroud, Neil Talwar, Michele Tortora, Paul Veltman</div>
+    <div class="card-oneline">💡 作者在二维JT引力加共形物质中计算Hawking辐射的纠缠不对称性，发现复制虫洞在Page时间后产生非零不对称，证明精确哈密顿量不能保持整体U(1)对称性。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s7">7.0</span>
+    
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4>
+  <p>量子引力被普遍认为禁止精确整体对称性，但这一论断在有效场论层面的非微扰表现长期缺少可计算的例子。纠缠不对称性衡量约化密度矩阵在整体对称群下偏离不变的程度，是量化对称性破缺的自然观测量；此前缺少在含引力路径积分、能显式处理复制流形的工作。
+作者在二维Jackiw-Teitelboim引力耦合共形物质与外接储库的模型中计算Hawking辐射的纠缠不对称性。微扰层面理论具有整体U(1)对称性，但复制虫洞贡献使Page时间之后辐射不对称性非零，说明精确哈密顿量无法保持该对称性。晚期不对称性呈普适对数增长，与Page模型的预言一致。该计算进一步给出对称平均密度矩阵的island处方：相应island嵌套在普通island内部，被解释为实现对称平均的条件期望的几何表现。</p>
+  <h4>评价</h4>
+  <p>【创新点】把纠缠不对称性这一纯量子信息量首次放进含复制虫洞的引力路径积分中算，得到Page时间后的非零值与晚期普适对数增长，并给出对称平均密度矩阵的island处方及“island嵌套”这一几何图像，比单纯说“整体对称性被破坏”具体得多。
+【局限性】限于二维JT引力与共形物质，维度与物质内容都高度特殊；结果依赖复制技巧与储库设定，向四维或含质量场推广不明；对数增长的系数是否普适未在摘要中说明。
+【对 Rao 的意义】属画像中“量子信息与引力：islands/Page曲线/广义熵”模块的前沿，与P3（相对熵模对视界熵的响应）方法同源——纠缠不对称性与相对熵都是约化态偏离参考态的量，可借鉴其复制流形计算组织方式。</p>
+  <h4>🎓 Rao 可以学到什么</h4>
+  <p>可学到纠缠不对称性的定义与复制技巧结合的具体路径：先用微扰论确认对称性，再用复制虫洞的非微扰贡献打破它。需警惕约定差异——此处“不对称性”是U(1)荷的分布偏离，不是熵差，与相对熵、互信息不可混用；二维JT中island位置由量子极值面确定，搬到四维须重做极值面计算。</p>
+  <h4>💡 推荐课题</h4>
+  <p>课题（接P3）：把纠缠不对称性作为观测量，在含视界的FRW或静态背景上考察非绝热扰动（相对熵模）对它的贡献，第一步是在固定背景上写出高斯态协方差矩阵并计算U(1)型荷的分布偏离，判断其是否也呈对数型晚时行为。</p>
+  <details class="abs-details"><summary>英文摘要原文</summary><p>arXiv:2612.04492v1 Announce Type: new Abstract: Exact global symmetries are widely believed to be forbidden in quantum gravity. We investigate their nonperturbative violation within effective field theory by computing the entanglement asymmetry of Hawking radiation in two-dimensional Jackiw-Teitelboim gravity coupled to conformal matter and external reservoirs. Although the perturbative theory possesses a global $\mathrm{U}(1)$ symmetry, replica wormholes produce nonvanishing radiation asymmetry after the Page time, demonstrating that the exact Hamiltonian cannot preserve the symmetry. At late times, the asymmetry exhibits universal logarithmic growth, in agreement with predictions from Page's model. Our computation leads to an island prescription for symmetry-averaged density matrices. The associated island is nested within the ordinary island, suggesting a geometric manifestation of the conditional expectation implementing symmetry averaging.</p></details>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.04492" target="_blank" rel="noopener">arXiv:2612.04492</a></p>
+</div>
+</details>
+<details class="paper-card" id="paper-3">
+<summary>
+  <div class="card-body">
+    <div class="card-num">#3 · arXiv:2612.05656 · gr-qc · hep-th</div>
+    <div class="card-title">Scalar-tensor theories from spatially covariant gravity: The spacelike-gradient sector</div>
+    <div class="card-title-cn">空间协变引力的标量—张量理论：类空梯度扇区</div>
+    <div class="card-authors">Xian Gao, Jiehao Jiang, Yang Yu</div>
+    <div class="card-oneline">💡 作者用空间规范处理标量场梯度类空的情形，发现非退化系数族下有四个传播自由度，而类时幺正规范只有三个，并给出消除额外模的系数关系。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s7">7.0</span>
+    
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4>
+  <p>空间协变引力在标量场梯度类时时给出一般协变标量—张量理论的幺正规范描述，此时等标量面即ADM空间切片。当梯度类空时，等标量面变成类时面，无法充当ADM切片，此前对四个二次型SCG算符的协变对应在类空扇区缺少系统处理，导致该扇区的自由度计数与约束结构不明。
+作者采用空间规范，即相对单位类时ADM法矢满足 £_n φ=0，建立等标量面与ADM切片之间的几何对应并导出空间规范下的拉氏量。由于在作用量层面直接施加规范条件可能丢掉一个独立场方程，作者把法向导数 A:=£_n φ 保留为独立变量直到约束结构完全确定。对非退化系数族，Hamiltonian约束分析给出空间规范下四个传播自由度，而代表性参数选择下类时幺正规范只有三个；作者进一步在常类空标量梯度的Minkowski背景上构造显式传播的标量波，确认第四模是动力学模。随后给出重现平移对称四次Horndeski理论的系数关系，并详细分析线性模型 G_4(X)=B+γX：此时保留A的Hamiltonian具有一对物理第二类约束，在规范固定前就消去额外模，空间规范下仍为三个自由度。</p>
+  <h4>评价</h4>
+  <p>【创新点】指出“在作用量层面直接施加空间规范会丢场方程”这一陷阱，并用保留 A 为独立变量的做法得到干净的自由度计数：非退化族四自由度 vs 类时幺正规范三自由度，且用Minkowski背景上的显式传播波确认第四模真实存在，而非规范假象。
+【局限性】只处理四个二次型SCG算符的协变对应，未覆盖更高阶或一般函数形式；四自由度的结论限于非退化系数族，退化情形与强耦合未讨论；Horndeski对应只到G_4线性模型，G_5与更一般X依赖未涉及。
+【对 Rao 的意义】直接服务画像中“自由度与稳定性：SVT分解、约束消元、动能矩阵、强耦合、gauge选择vs理论对称性”这条线，其“规范条件不能提前施加、须保留法向导数到约束分析完成”的教训可直接用于P1的NYTG不规则联络宇宙学中规范选择与物理模式的区分。</p>
+  <h4>🎓 Rao 可以学到什么</h4>
+  <p>核心工具是“保留 A=£_n φ 为独立变量再做Hamiltonian约束分析”，以及区分第一类/第二类约束对自由度计数的贡献：一对第二类约束消去一个模。需警惕约定差异——空间规范 £_n φ=0 与幺正规范 φ=φ(t) 在类空梯度下不等价，直接比较两者自由度数目会得出错误结论；Horndeski的G_4(X)记号与f(Q)框架中X的定义需对齐。</p>
+  <h4>💡 推荐课题</h4>
+  <p>课题（接P1）：在NYTG不规则联络FRW背景上，用本文的“保留法向导数到约束分析完成”流程重做标量—张量扇区的自由度计数，第一步是写出空间规范下的二次作用量并识别初级约束，检查是否存在被规范条件掩盖的额外传播模。</p>
+  <details class="abs-details"><summary>英文摘要原文</summary><p>arXiv:2612.05656v1 Announce Type: new Abstract: Spatially covariant gravity (SCG) provides a natural unitary-gauge description of a generally covariant scalar-tensor theory when the gradient of the scalar field is timelike. When the scalar gradient is spacelike, however, the constant-$\phi$ hypersurfaces are timelike and cannot serve as the spacelike slices of an ordinary Arnowitt--Deser--Misner (ADM) decomposition. In this work, we investigate the spacelike-gradient sector of a covariant correspondence of four quadratic SCG operators by adopting the spatial gauge, defined by $\pounds_n\phi=0$ with respect to the unit timelike ADM normal $n^a$. We establish the geometrical correspondence between the constant-$\phi$ hypersurfaces and the ADM slices and derive the resulting spatial-gauge Lagrangian. Because imposing the spatial-gauge condition directly at the action level can discard an independent field equation, we retain the normal derivative $A\coloneqq\pounds_n\phi$ as an independent variable until the full constraint structure is determined. For a nondegenerate family of coefficients, the Hamiltonian constraint analysis yields four propagating degrees of freedom in the spatial gauge, in contrast to three in the timelike unitary gauge for a representative parameter choice. We further confirm the dynamical nature of the fourth mode by constructing an explicit propagating scalar wave around Minkowski spacetime with a constant spacelike scalar gradient. We then identify the coefficient relation that reproduces shift-symmetric quartic Horndeski theory and analyze the linear model $G_4(X)=B+\gamma X$ in detail. In this case, the retained-$A$ Hamiltonian possesses a physical second-class constraint pair that eliminates the extra mode prior to gauge fixing, leaving three degrees of freedom in the spatial gauge.</p></details>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.05656" target="_blank" rel="noopener">arXiv:2612.05656</a></p>
+</div>
+</details></div>
+
+<div class="sec-head"><h2>📡 领域动态 · 修正引力宇宙学</h2></div><div class="papers">
+<details class="paper-card " id="radar-1">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R1 · arXiv:2612.05931 · teleparallel/f(T)</div>
+    <div class="card-title">Non-commutative effects in gravitational background induced by the Seiberg-Witten map</div>
+    <div class="card-title-cn">Seiberg-Witten 映射诱导的引力背景中的非交换效应</div>
+    <div class="card-authors">Weisi Qiu, Elisabetta Di Grezia, Giampiero Esposito</div>
+    <div class="card-oneline">💡 用 Seiberg-Witten 映射导出非交换形变的 Kerr 与 Plebanski-Demianski 时空，发现非交换效应把极端 Kerr 的 Penrose 过程最大能量提取效率压到经典值 20.7017% 以下。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s6">6.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>非交换几何作为量子引力的低能候选，长期通过 Seiberg-Witten 映射把非交换参数并入经典度规，从而在 Kerr 等精确解上做可控修正。但此前对形变 Kerr 的热力学分析多停留在一阶，二阶修正是否在视界附近发散、经典热力学量能否在某个极限下恢复，一直缺少系统处理；Penrose 过程这类能量提取机制在非交换背景下的表现也基本空白。
+作者先修订并扩展前人工作，用 Seiberg-Witten 映射给出形变 Kerr 的四元标架与度规，再计算形变 Kerr 黑洞的热力学量，识别出二阶非交换修正中的近视界极点，并通过控制交换极限与近视界极限的相对速率证明经典热力学量可以恢复。随后分析 Penrose 过程，得到非交换效应使极端 Kerr 的最大能量提取效率低于经典的 20.7017%，并改变产物粒子的质量约束，使其中一个产物的允许质量区间向大质量方向移动；最后对再加热时期形成的原初黑洞做了估计。</p>
+<h4>评价</h4><p>【创新点】把 Seiberg-Witten 形变从一阶推进到二阶，明确指出二阶修正的近视界极点结构，并用双极限速率控制给出经典热力学的恢复条件；Penrose 过程效率低于 20.7017% 是可直接引用的定量结论。
+【局限性】非交换修正以参数化形变方式加入，并非解非交换场方程，物理自洽性依赖映射的截断阶数；热力学部分只讨论近视界极限，未涉及全局稳定性或相变结构。
+【对 Rao 的意义】属现象学类，方法新意有限，但“二阶修正 + 双极限恢复经典结果”的处理方式可迁移到 f(Q)/f(T) 形变解的热力学正则性检查，与 P2 的 P-V 临界点稳定性讨论有方法上的参照价值。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.05931" target="_blank" rel="noopener">arXiv:2612.05931</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-2">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R2 · arXiv:2612.05721 · 高维统一</div>
+    <div class="card-title">Species-Scale Control of Holographic Entanglement and an Island Calculations</div>
+    <div class="card-title-cn">全息纠缠的 species 尺度控制与 island 计算</div>
+    <div class="card-authors">M. A. Rbah, S. Saoud, Rajae Sammani, E. H. Saidi, R. Ahl Laamara</div>
+    <div class="card-oneline">💡 在紧致化引力中提出以观测量为依赖的判据，用局部 species 截断与几何分辨尺度之比控制全息熵，并证明静态包裹对称扇区内母理论与约化经典熵泛函逐 profile 一致。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s6">6.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>在紧致化引力中，Kaluza-Klein 塔会使有效场论的自由度数随截断快速增长，从而威胁全息熵的 species 尺度控制；同时 island 公式在约化维度下的适用性需要明确何时 KK 分辨与 species 控制失效可以区分。此前缺少一个沿整条极值面定义的、与观测量挂钩的判据。
+作者定义判据为：在整个极值面上最小化自洽局部 species 截断与不变几何分辨尺度之比。对 uplift 的 Einstein-Maxwell-dilaton 背景，参考 KK 计数服从七维 Weyl 律（$p=7$），固定半径下渐近增长 $N_7(\Lambda,r)\propto\Lambda^7$；与条件性的五维塔模型比较后，把径向层级边界映射为对 strip 宽度和互信息跃迁的限制。固定半径的 BTZ 与标量源 AdS$_3$ 例子展示跑动物理尺度如何产生这类限制；并证明在 Einstein 标架静态包裹对称扇区内，母理论与约化经典熵泛函逐 profile 一致，半经典推广可区分 KK 分辨与 species 尺度控制失效。</p>
+<h4>评价</h4><p>【创新点】把 species 控制从全局计数改为沿极值面最小化的观测量判据，并给出 $\Lambda^7$ 的显式 Weyl 律计数；母/约化熵泛函逐 profile 一致的证明为紧致化下使用 island 公式提供了明确适用边界。
+【局限性】判据依赖具体紧致化谱与对称扇区假设，五维塔模型是条件性的；摘要未给出一般背景下的存在性证明，结论主要停留在 AdS/静态包裹情形。
+【对 Rao 的意义】与引力热力学中的广义熵/islands 线直接相关，可作为学习模块中“全息纠缠熵与紧致化”的边界条件参考；其“尺度比控制”思路对 P3 中视界熵对有限波长响应的判据设计有类比价值。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.05721" target="_blank" rel="noopener">arXiv:2612.05721</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-3">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R3 · arXiv:2612.04537 · teleparallel/f(T)</div>
+    <div class="card-title">Duality invariant deformations of cylindrical black holes</div>
+    <div class="card-title-cn">柱对称黑洞的对偶不变形变</div>
+    <div class="card-authors">Eloy Ay\'on-Beato, Daniel Flores-Alfonso, Mokhtar Hassaine</div>
+    <div class="card-oneline">💡 把纯几何 dyonic Kerr-Schild 构造用于非线性电动力学，在柱对称下唯一得到带柱状视界的新的非线性荷转动黑洞。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">5.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>近期发展的纯几何 dyonic 扩展把 Kerr-Schild  ansatz 与对偶不变的非线性电动力学结合，但转动且非线性带电的精确解极难构造，已有结果多限于球对称或静态。柱对称作为简化但非平庸的中间情形，能否给出唯一解、以及 $T\bar T$ 变形启发的双参数对偶不变理论在其中扮演什么角色，此前未系统回答。
+作者先确定 AdS 时空中所有稳态柱对称类光测地线汇，作为 Kerr 定理对称化精炼的类比；再用 dyonic Kerr-Schild ansatz 在插值 Born-Infeld 与 ModMax 的双参数对偶不变理论中，唯一导出带柱状视界的新的非线性荷转动黑洞。第二部分采用 García 提出的替代方法处理非线性电动力学中的转动黑洞，摘要在此处截断，未给出该方法的具体结果与热力学量。</p>
+<h4>评价</h4><p>【创新点】首次在柱对称下把 dyonic Kerr-Schild 构造与插值 Born-Infeld–ModMax 的对偶不变理论结合，并给出类光测地线汇的完整分类作为唯一性前提。
+【局限性】柱对称是高度简化的背景，结论不能直接搬到天体物理转动黑洞；摘要截断，热力学性质、能量条件与稳定性均未体现。
+【对 Rao 的意义】同领域参考。非线性电动力学与对偶不变形变不是 Rao 主线，但“先分类测地线汇再定 ansatz”的构造流程对 Q1 中 NYTG 静态球对称分支的无毛条件审计有方法借鉴。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.04537" target="_blank" rel="noopener">arXiv:2612.04537</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-4">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R4 · arXiv:2612.04947 · 修正引力宇宙学一般项</div>
+    <div class="card-title">Diagnosing dark energy in the post-DESI era: From effective dynamics to multi-probe consistency tests</div>
+    <div class="card-title-cn">后 DESI 时代的暗能量诊断：从有效动力学到多探针一致性检验</div>
+    <div class="card-authors">Xin Zhang</div>
+    <div class="card-oneline">💡 综述指出 DESI BAO 单独仍与平坦 $\Lambda$CDM 一致，但与 CMB、超新星联合后出现对演化暗能量的中等偏好，并强调这反映的是晚期动力学暗能量、暗扇区相互作用、修正引力等多重简并。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">4.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>DESI 的 BAO 测量把“宇宙加速是宇宙学常数还是暗扇区/引力/早期宇宙新物理”这一问题推到中心。已知单独 DESI BAO 与平坦 $\Lambda$CDM 广泛一致，但与 CMB 和超新星联合后出现对演化暗能量状态方程的中等偏好，常表现为有效 phantom 穿越；关键缺口是这一偏好不能被当作时变暗能量流体的确证，因为晚期动力学暗能量、暗扇区相互作用、修正引力、早期宇宙声视界定标、中微子质量推断与残余系统误差之间存在广泛简并。
+作为综述，文章梳理后 DESI 时期暗能量研究的现状，强调上述偏好的显著性与简并结构，并主张从有效动力学走向多探针一致性检验，用多个探针的交叉一致性而非单一拟合优度来区分物理来源。摘要未给出具体数值置信度与新拟合结果。</p>
+<h4>评价</h4><p>【创新点】把后 DESI 的“演化暗能量偏好”明确重述为多参数简并问题，并把早期宇宙声视界定标与中微子质量纳入同一简并网络，而非只比较 $w_0w_a$ 模型。
+【局限性】综述性质，无新数据分析与新统计量；对修正引力具体模型的判别力讨论停留在框架层面，未给出可操作的模型筛选准则。
+【对 Rao 的意义】现象学类，方法新意有限，但为 P2 中 f(Q) 宇宙学 P-V 临界点的物理允许性提供了观测背景：任何 f(Q) 偏离 $\Lambda$CDM 的解释都需放入这一多探针简并框架中评估，可作为论文引言与动机的引用来源。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.04947" target="_blank" rel="noopener">arXiv:2612.04947</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-5">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R5 · arXiv:2612.04630 · 修正引力宇宙学一般项</div>
+    <div class="card-title">Same energy, different fate: gravitational-wave phase shifts the threshold for inflation</div>
+    <div class="card-title-cn">同能量、不同命运：引力波相位移动暴胀阈值</div>
+    <div class="card-authors">Mayukh R. Gangopadhyay, Grant J. Mathews</div>
+    <div class="card-oneline">💡 构造在 Hamiltonian 约束每一项上逐点相同、仅引力波相位不同的孪生宇宙，发现相位可使 60 个 e-fold 所需的初始场移动最多 $3.1\times10^{-2}M_{pl}$。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">4.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>暴胀的初始条件通常只用能量密度刻画：给定 Hubble 尺度区域内的能量预算，似乎就决定了能否获得足够 e-fold。但引力自由度除能量外还携带相位信息，相位是否构成独立的初始条件、能否改变暴胀持续时间，此前没有被隔离出来检验。
+作者构造孪生宇宙：两者在 Hamiltonian 约束的每一项上逐点数据一致，仅引力波相位不同。在 36 个 Starobinsky 暴胀的三维实现中，相位使 Hubble 尺度区域达到 60 个 e-fold 所需的起始场值移动最多 $3.1\times10^{-2}M_{pl}$；对一个以悬崖结束的短平台势，一个孪生宇宙中心可暴胀 60 个 e-fold，另一个仅 2 个。结论是引力波相位与能量预算处于同等地位的初始条件。</p>
+<h4>评价</h4><p>【创新点】用“逐项满足约束、仅相位不同”的孪生构造把引力波相位从能量预算中干净隔离，$3.1\times10^{-2}M_{pl}$ 的位移与 60 vs 2 e-fold 的对比是清晰的定量反例。
+【局限性】结论依赖特定势形（Starobinsky 与悬崖平台）与三维实现，未给出相位的观测约束或统计分布；摘要未说明该效应对背景扰动能谱的可观测印记。
+【对 Rao 的意义】与 P1 中暴胀微扰与原初手征谱相关：若引力波相位可作独立初始条件，则手征 GW 谱的初始条件设定不能只由能量密度决定，这对 P1 的标量—张量纠缠初态设定是需要警惕的约定问题。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.04630" target="_blank" rel="noopener">arXiv:2612.04630</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-6">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R6 · arXiv:2612.04393 · 修正引力宇宙学一般项</div>
+    <div class="card-title">Particle Production and Characteristic Energy Scales of Dynamical Dark Energy in Unimodular Gravity with Implications for Primordial Black Holes Evaporation</div>
+    <div class="card-title-cn">单模引力的粒子产生与动力学暗能量特征能标及其对原初黑洞蒸发的启示</div>
+    <div class="card-authors">Miguel A. Garc\'ia-Aspeitia, Aurora L. Galeana-Mu\~noz, A. Hern\'andez-Almada, H. Mart\'inez-Huerta</div>
+    <div class="card-oneline">💡 在单模引力中推广突变转移模型以描述动力学暗能量与粒子产生，用宇宙学数据定出GeV量级发射能标，并讨论其对原初黑洞霍金蒸发的约束。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">4.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>暗能量是否由有质量玻色子构成、其指纹温度在什么能标，是近年一个可检验的替代图像：此前工作（Alcantara-Perez 等）在恒定发射假设下得到 MeV 量级的玻色子温度。该图像缺乏与动力学暗能量演化的衔接，也缺少与黑洞蒸发等早期宇宙过程的交叉检验，因此值得在更一般的理论框架下重做。本文选用单模引力（unimodular gravity）作为支持恒定发射的相容理论，先按突变转移模型复现出 MeV 量级的发射温度，与先前结果一致；随后构造可描述动力学暗能量并允许粒子产生的突变转移模型推广，用宇宙学数据约束其自由参数，得到发射能标落在 GeV 量级，比恒定情形高约两个数量级。最后作者把该能标用于原初黑洞的 Hawking 蒸发讨论，考察蒸发产物与暗能量粒子图像是否相容。</p>
+<h4>评价</h4><p>【创新点】把“暗能量=有质量玻色子”的粒子产生图像从恒定发射推广到动力学暗能量，并给出 GeV 与 MeV 相差两个量级的定量对比，同时首次把该能标接到原初黑洞蒸发上。【局限性】突变转移模型是高度唯象的瞬时转换假设，GeV 能标完全依赖所选数据组合与参数化，摘要未给出误差条与模型比较统计量；单模引力的选取也更多是“相容”而非唯一。【对 Rao 的意义】现象学类，方法新意有限；与 Rao 的引力热力学主线无直接接口，仅在其关注视界热力学与粒子产生（Hawking 蒸发、P4 类粒子产生）时作背景参考，可留意其把蒸发能标与暗能量能标挂钩的论证方式。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.04393" target="_blank" rel="noopener">arXiv:2612.04393</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-7">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R7 · arXiv:2612.04815 · 修正引力宇宙学一般项</div>
+    <div class="card-title">Probing the Quantum Nature of Inflation with a Superconducting-Circuit Analogue</div>
+    <div class="card-title-cn">用超导电路模拟探测暴胀的量子本性</div>
+    <div class="card-authors">Haruna Katayama, Tomohiro Fujita</div>
+    <div class="card-oneline">💡 提出用环形dc-SQUID阵列的磁通调制在一维电路中重现(3+1)维暴胀的Mukhanov-Sasaki动力学，并给出可测量的量子一致性关系。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">4.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>标准宇宙学认为大尺度结构源于暴胀期的量子涨落，但这一量子起源始终未被观测直接证实：CMB 只测量涨落功率谱，无法直接访问其量子态（压缩与纠缠）。因此把暴胀的量子动力学搬到可控实验室体系，成为检验“暴胀确实是量子”的一条独立路径。本文提出超导电路模拟方案：通过调制环形 dc-SQUID 阵列上的外加磁通，在一维电路中重现 (3+1) 维暴胀的 Mukhanov-Sasaki 动力学，包括真空涨落的放大与压缩。作为首个具体目标，作者推导出一个量子一致性关系，把宇宙学可观测的功率谱与底层的量子纠缠联系起来，并说明双端口微波正交分量测量可同时获取这两个量，从而在实验室中检验该预言。</p>
+<h4>评价</h4><p>【创新点】不是泛泛的“模拟器”提议，而是给出把可观测量（功率谱）与量子纠缠量直接挂钩的一致性关系，并配套指出双端口正交测量可同时读出两端，使检验闭合。【局限性】一维电路只映射 Mukhanov-Sasaki 的单一模动力学，空间维度和引力自由度被压缩；压缩/纠缠在微波噪声下的可测性、退相干与标定误差摘要未量化。【对 Rao 的意义】同领域参考；与 Rao 的曲时空 QFT 工具（Bogoliubov、模函数、高斯态协方差）方法同源，其把压缩态与功率谱联系的方式可迁移到 P1 的高斯协方差纠缠计算中作类比，但不涉及引力热力学。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.04815" target="_blank" rel="noopener">arXiv:2612.04815</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-8">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R8 · arXiv:2612.04496 · 高维统一/修正引力宇宙学一般项</div>
+    <div class="card-title">Primordial Black Holes and Fading Dark Sector in the DESI Era</div>
+    <div class="card-title-cn">DESI时代的原初黑洞与渐隐暗扇区</div>
+    <div class="card-authors">Luis A. Anchordoqui, Dieter L\"ust</div>
+    <div class="card-oneline">💡 在暗维度场景中论证五维原初黑洞（史瓦西半径小于微米）可充当暗物质，其四维质量继承与滚动radion的指数耦合，从而解释DESI偏好的类幽灵暗能量。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">4.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>暗维度场景用微米量级的介观额外维度解释暗能量的微小，其中 quintessence 场的宇宙学漂移使额外维度缓慢膨胀，诱导暗物质与暗能量之间的指数耦合（“渐隐暗扇区”），可自然给出 DESI 近期偏好的类幽灵行为。此前该框架主要用 Kaluza-Klein 塔作为暗物质候选，但 KK 引力子的热产生丰度约束较紧。本文论证五维原初黑洞是更有力的替代：史瓦西半径小于微米的五维 PBH，其四维 Einstein 架质量直接继承与滚动 radion 的指数耦合。作者取约 $6\,\mathrm{MeV}$ 的低重加热温度，使体引力子态的热 freeze-in 被充分压低，从而让 PBH 主导暗物质丰度，并讨论该 PBH-quintessence 体系与观测的相容性。</p>
+<h4>评价</h4><p>【创新点】把 PBH 而非 KK 塔作为暗维度场景的暗物质主体，并利用“四维质量继承指数耦合”这一结构使 PBH 自动带上与暗能量的耦合，配合低重加热温度 $\sim6\,\mathrm{MeV}$ 压制引力子 freeze-in。【局限性】依赖多个可调前提（重加热温度、五维 PBH 形成机制与初始丰度、介观维度尺度），摘要未给出 PBH 质量分布与蒸发/吸积约束的定量对照，属模型构建型工作。【对 Rao 的意义】同领域参考；与 Rao 的高维统一（Kaluza-Klein、降维）雷达方向相关，可看其如何在 Einstein 架中处理五维对象的质量定义，但现象学成分重，与热力学主线无直接接口。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.04496" target="_blank" rel="noopener">arXiv:2612.04496</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-9">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R9 · arXiv:2612.04453 · 修正引力宇宙学一般项</div>
+    <div class="card-title">Massive neutrinos meet emergent dark energy in light of DESI DR2</div>
+    <div class="card-title-cn">大质量中微子与涌现暗能量在DESI DR2下的相遇</div>
+    <div class="card-authors">Yi-Min Zhang, Tian-Nuo Li, Guo-Hong Du, Tonghua Liu, Xiaolei Li, Jing-Fei Zhang, Xin Zhang</div>
+    <div class="card-oneline">💡 结合CMB、DESI DR2 BAO与超新星数据发现MEDE模型把中微子质量上限从ΛCDM的0.073 eV放宽到0.131 eV，PEDE则给出0.142±0.047 eV与更高的H0。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">4.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>DESI 的 BAO 测量同时给暗能量性质与中微子质量总和带来新的约束张力：$\Lambda$CDM 下 $\sum m_\nu$ 上限偏紧，而暗能量状态方程若偏离 $-1$，中微子质量限制会明显松动。因此需要系统比较不同涌现暗能量模型对中微子质量约束的影响，判断哪些结论是模型依赖的。本文联合 CMB、DESI DR2 BAO 与超新星数据，考察 MEDE 与 $w_0w_a$CDM：两者因暗能量状态方程演化相近而给出几乎相同的中微子质量约束；对 CMB+DESI+DES-Dovekie 数据，MEDE 给出 $\sum m_\nu<0.131\,\mathrm{eV}$，比 $\Lambda$CDM 的 $0.073\,\mathrm{eV}$ 放宽约 79%。PEDE 因持续幽灵行为给出 $\sum m_\nu=0.142\pm0.047\,\mathrm{eV}$ 与 $H_0=71.01\pm0.41\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$。</p>
+<h4>评价</h4><p>【创新点】在 DESI DR2 数据下把 MEDE、PEDE 与 $w_0w_a$CDM 的中微子质量约束并排比较，明确指出 MEDE 与 $w_0w_a$CDM 约束几乎重合、而 PEDE 因持续幽灵行为同时抬高 $H_0$，量化了“中微子质量上限对暗能量参数化的敏感性”。【局限性】纯参数化拟合，MEDE/PEDE 均无第一性原理动机；结论依赖 DES-Dovekie 等数据组合的选择，摘要未给出模型选择判据（如 AIC/BIC）与张量/扰动层面的一致性检验。【对 Rao 的意义】现象学类，方法新意有限；与 Rao 的 f(Q)/修正引力宇宙学雷达方向仅属同类数据驱动工作，可作为 DESI DR2 约束现状的参照，与 P2 的 P-V 临界点物理允许性无直接关系。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.04453" target="_blank" rel="noopener">arXiv:2612.04453</a></p>
+</div>
+</details></div>
+<div class="sec-head"><h2>🔑 名词推荐</h2><p class="sub">暗能量</p></div><div class="papers">
+<details class="paper-card" id="kw-1">
+<summary>
+  <div class="card-body">
+    <div class="card-num">K1 · arXiv:2612.05125 · astro-ph.CO</div>
+    <div class="card-title">Can Relativistic Averaging Mimic Dark Energy? Light Propagation and Late-Time Tests of Buchert Scaling Cosmologies</div>
+    <div class="card-title-cn">相对论平均能模拟暗能量吗？Buchert 标度宇宙中的光传播与晚期检验</div>
+    <div class="card-authors">Zahra Davari, Stephen Appleby</div>
+    <div class="card-oneline">💡 用宇宙钟、PantheonPlus 与角向 BAO 检验 Buchert 标度解，发现约束对平均动力学到光锥观测量之间的映射方式高度敏感。</div>
+  </div>
+  <div class="c-side">
+    <span class="kw">关键词：暗能量</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>Buchert 平均框架中，运动学反作用 $\mathcal{Q}$ 与平均曲率可以按标度律演化，从而在无需暗能量的情况下产生加速膨胀；但平均动力学并不直接对应光锥上的观测量，必须借助"模板度规"把平均量映射为红移—距离关系。不同文献提出的映射方案彼此并不等价，而此前很少有工作系统比较这些方案对观测约束的影响，这直接决定"相对论平均能否替代暗能量"这一问题的可信度。
+作者考虑 $\mathcal{Q}$ 与平均曲率按标度指数 $n$ 耦合演化的解，比较三种光传播方案：(I) Larena 等 (2009) 的演化曲率模板度规；(II) 曲率匹配模板度规；(III) Räsänen (2009) 的统计均匀性方案。结果显示方案 (I) 无法回到 $n=-2$ 的开 FLRW 几何极限，而 (II)、(III) 能重现对应的 FLRW 红移与距离关系。联合宇宙钟、PantheonPlus 超新星与角向 BAO 数据，得到 $n=-0.68\pm0.26$ (I)、$-0.65\pm0.27$ (II)、$-0.36\pm0.35$ (III)：前两种方案以 $2.4$–$2.6\sigma$ 排除 $n=0$，而统计均匀性方案与 $n=0$ 相容，三者最小 $\chi^2$ 相当。</p>
+<h4>评价</h4><p>【创新点】首次把三种光传播模板放在同一数据组合下横向比较，并明确指出方案 (I) 连 $n=-2$ 的开 FLRW 极限都无法恢复——这是一个干净的反例，说明该模板度规在几何上不自洽，而非仅仅是拟合优劣问题。
+【局限性】结论完全依赖模板度规这一人为构造，Buchert 平均本身并未给出唯一的光传播 prescription；且 $n$ 的约束与 $\Lambda$CDM 的对比仅停留在 $\chi^2$ 相当，未做模型选择或系统误差预算。
+【对 Rao 的意义】属修正引力宇宙学现象学拟合类，方法新意有限，但"平均/背景量与光锥观测量之间的映射不唯一"这一点与 Rao 在 FRW 视界热力学中关心的表观视界、Misner–Sharp 能量定义歧义同构，可作为"定义依赖"的类比案例。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.05125" target="_blank" rel="noopener">arXiv:2612.05125</a></p>
+</div>
+</details>
+<details class="paper-card" id="kw-2">
+<summary>
+  <div class="card-body">
+    <div class="card-num">K2 · arXiv:2612.06282 · astro-ph.CO · astro-ph.GA</div>
+    <div class="card-title">Tracing baryons with kinematic Sunyaev-Zel'dovich effect and Fast Radio Bursts</div>
+    <div class="card-title-cn">用运动学 Sunyaev-Zel'dovich 效应与快速射电暴追踪重子</div>
+    <div class="card-authors">Alina Sabyr, Simone Ferraro, Boryana Hadzhiyska</div>
+    <div class="card-oneline">💡  forecast 表明 kSZ 与 FRB 色散量在 DESI 类巡天交叉关联中互补：kSZ 强在小尺度，FRB 强在大尺度与交叉谱。</div>
+  </div>
+  <div class="c-side">
+    <span class="kw">关键词：暗能量</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>宇宙重子的一半左右至今未被直接观测到，通常认为以温热星系际介质形式弥散在星系周围。运动学 Sunyaev-Zel'dovich 效应 (kSZ) 与快速射电暴 (FRB) 的色散量 DM 都正比于自由电子柱密度，是直接追踪重子的两条独立途径，但二者在尺度依赖上的互补性此前缺乏定量 forecast。
+作者在实空间与 Fourier 空间分别构造 kSZ 与 FRB 相对大尺度结构的交叉关联，以 DESI 类巡天为背景，考虑 Simons Observatory 的 kSZ 预期约束，以及 $N^{\rm tot}_{\rm FRB}=10^{2}/10^{3}/10^{4}/10^{5}$、噪声 $\sigma_{\rm FRB}=100/200/300\ \mathrm{pc/cm^{3}}$ 的多种 FRB 样本情景。他们计算了堆叠在星系位置上的光学深度 $\tau$ 以及角交叉功率谱 $C_\ell^{\tau g}$ 的 forecast，发现多数配置下 kSZ 在小尺度表现更好，而 FRB 在大尺度与交叉关联中给出更紧的约束。</p>
+<h4>评价</h4><p>【创新点】把 kSZ 与 FRB 放在同一 forecast 框架下按尺度分工比较，并给出 FRB 样本量与噪声的具体扫描网格，为未来巡天联合分析提供了可操作的配置参考。
+【局限性】纯 forecast，未使用真实数据；FRB 的宿主星系贡献、DM 的宇宙学部分与星系际部分分离等系统误差未在摘要中体现，且结果依赖 DESI 类星系样本的偏置假设。
+【对 Rao 的意义】纯观测/数据处理类，与 Rao 的引力热力学与修正引力理论主线无直接接口；仅在其关注的"重子分布与大尺度结构"背景层面有参考价值。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.06282" target="_blank" rel="noopener">arXiv:2612.06282</a></p>
+</div>
+</details></div>
+
+<div class="archives"><div class="archives-inner"><h3>📚 最近 6 天（滚动保留 6 天）</h3><div class="arc-list"><span class="arc-item arc-current">12月4日（今天）<span class="arc-count">14 篇</span></span><a class="arc-item" href="2026-12-03.html">12月3日<span class="arc-count">5 篇</span></a><a class="arc-item" href="2026-12-02.html">12月2日<span class="arc-count">12 篇</span></a><a class="arc-item" href="2026-12-01.html">12月1日<span class="arc-count">17 篇</span></a><a class="arc-item" href="2026-11-25.html">11月25日<span class="arc-count">17 篇</span></a><a class="arc-item" href="2026-11-20.html">11月20日<span class="arc-count">15 篇</span></a></div></div></div>
+
+<div class="footer">
+  由 Kimi 生成 · <a href="index.html">存档索引</a> · 2026年12月04日 · 数据来自 <a href="https://arxiv.org" target="_blank" rel="noopener">arxiv.org</a>
+</div>
+
+</body>
+</html>
