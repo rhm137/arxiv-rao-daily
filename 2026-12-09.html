@@ -130,7 +130,7 @@ window.MathJax = {
   <div class="stats">
     <div class="stat-card"><div class="num">3</div><div class="label">核心精读 · ⭐1 必读</div></div>
     <div class="stat-card"><div class="num">4</div><div class="label">领域动态</div></div>
-    <div class="stat-card"><div class="num">2</div><div class="label">名词推荐</div></div>
+    <div class="stat-card"><div class="num">1</div><div class="label">名词推荐</div></div>
   </div>
   <p class="src">来源：gr-qc 29 · hep-th 33 · astro-ph.CO 14　·　按 Rao 的研究画像匹配</p>
 </header>
@@ -140,7 +140,7 @@ window.MathJax = {
   <p class="toc-group">核心精读<span class="en">CORE</span></p>
   <ol class="toc-list"><li><a href="#paper-1"><span class="toc-num">01.</span>迈向度规-仿射 Lovelock 引力</a></li><li><a href="#paper-2"><span class="toc-num">02.</span>各向异性零流体包围的动态 BTZ 黑洞</a></li><li><a href="#paper-3"><span class="toc-num">03.</span>来自代数包含的广义熵 Page 曲线</a></li></ol>
   <p class="toc-group">领域动态<span class="en">FIELD RADAR</span></p><ol class="toc-list"><li><a href="#radar-1"><span class="toc-num">R1</span>二次引力中黑洞的扰动与稳定性</a></li><li><a href="#radar-2"><span class="toc-num">R2</span>Born–Infeld-$f(R)$ 黑洞的共形光学结构与有限距离透镜</a></li><li><a href="#radar-3"><span class="toc-num">R3</span>黑洞冷萃：玻色–爱因斯坦凝聚</a></li><li><a href="#radar-4"><span class="toc-num">R4</span>Swampland 中的激波</a></li></ol>
-  <p class="toc-group">名词推荐<span class="en">KEYWORD PICKS</span></p><ol class="toc-list"><li><a href="#kw-1"><span class="toc-num">K1</span>DES 3x2pt 分析的模型无关似然</a></li><li><a href="#kw-2"><span class="toc-num">K2</span>设计多模态宇宙：由 DESI DR1 LRG 神经重构约束实现 CMB 透镜、星系弱透镜与 kSZ</a></li></ol>
+  <p class="toc-group">名词推荐<span class="en">KEYWORD PICKS</span></p><ol class="toc-list"><li><a href="#kw-1"><span class="toc-num">K1</span>宇称破缺下的三维 CFT Bootstrap</a></li></ol>
 </section>
 
 <div class="papers">
@@ -316,53 +316,31 @@ window.MathJax = {
   <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.13124" target="_blank" rel="noopener">arXiv:2612.13124</a></p>
 </div>
 </details></div>
-<div class="sec-head"><h2>🔑 名词推荐</h2><p class="sub">暗能量</p></div><div class="papers">
+<div class="sec-head"><h2>🔑 名词推荐</h2><p class="sub">宇称破缺</p></div><div class="papers">
 <details class="paper-card" id="kw-1">
 <summary>
   <div class="card-body">
-    <div class="card-num">K1 · arXiv:2612.13654 · astro-ph.CO</div>
-    <div class="card-title">A model-independent likelihood for the DES 3x2pt analysis</div>
-    <div class="card-title-cn">DES 3x2pt 分析的模型无关似然</div>
-    <div class="card-authors">Marco Raveri, Rojin Bayati, Giulia Campailla, Neel Shah, Kazuya Koyama, Sujeong Lee, Jo\~ao Rebou\c{c}as, Ot\'avio Alves, Agn\`es Fert\'e, Joann Jones, Meng-Xiang Lin, Jessica Muir, Judit Prat, Paul Rogozenski, David Sanchez Cid, Jonathan Blazek, Aurelio Carnero Rosell, Anna Porredon, Eusebio Sanchez, Noah Weaverdyck</div>
-    <div class="card-oneline">💡 作者为 DES Y6 3x2pt 构建了只查询距离与场谱的模型无关似然，并证明标准似然假设在非 LCDM 情形下会显著偏置约束。</div>
+    <div class="card-num">K1 · arXiv:2612.11890 · hep-th · cond-mat.stat-mech · hep-lat · math-ph · math.MP</div>
+    <div class="card-title">3d CFT Bootstrap with Parity Violation</div>
+    <div class="card-title-cn">宇称破缺下的三维 CFT Bootstrap</div>
+    <div class="card-authors">Naveen Balaji Umasankar, Matthew S. Mitchell, David Poland</div>
+    <div class="card-oneline">💡 该文在无宇称对称的三维 CFT 中建立四个守恒流共形 bootstrap，给出应力张量中心荷与算符间隙的数值界，并与 Chern-Simons-物质理论的大能级展开对比。</div>
   </div>
   <div class="c-side">
-    <span class="kw">关键词：暗能量</span>
+    <span class="kw">关键词：宇称破缺</span>
   </div>
 </summary>
 <div class="detail">
-  <h4>速览</h4><p>DES Y6 的 3x2pt 分析（宇宙剪切、星系成团、星系—星系透镜的联合）目前依赖官方流程，其似然把可观测量直接写成对特定理论谱的调用，因此换用非 LCDM 模型时难以复用，也容易把模型假设混进数据约束。作者要解决的是：能否把似然与理论模型解耦，同时保持与官方结果一致。
-作者在 Cobaya 中实现了一个模型无关似然，只向理论代码索取距离以及各可观测量所响应的场谱：透镜效应对应 Weyl 势，成团对应密度与速度，内禀排列对应牛顿势。默认设置复现官方流程；在 LCDM 下，模型无关选项不改变后验且速度更快。作者给出一个带成团的暗能量流体的非 LCDM 算例，发现标准似然的假设会显著偏置约束；随后系统检查了后验的整体与分块拟合优度、与定标先验的相容性、最佳测量参数组合以及与 CMB 的一致性。</p>
-<h4>评价</h4><p>【创新点】把 3x2pt 似然从“模型专用”改写为“场谱接口”，并用 LCDM 下后验不变、速度更快来验证等价性；非 LCDM 算例中定量展示了标准似然假设造成的偏置，这是对现有流程假设的直接审计。
-【局限性】模型无关性只到“距离 + 线性/非线性场谱”这一层，仍依赖给定的谱计算与内禀排列模型；非 LCDM 算例只展示一个暗能量流体，未覆盖修改引力中结构增长与引力滑移的一般情形。
-【对 Rao 的意义】属纯观测/数据处理与似然工程，与引力热力学、f(Q)/f(T) 理论构造无直接接口；但若 Rao 日后用 DES 类数据检验修正引力宇宙学，该似然的“场谱接口”思路可作为避免模型假设混入约束的参考。现象学/数据处理类，方法新意有限。</p>
-  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.13654" target="_blank" rel="noopener">arXiv:2612.13654</a></p>
-</div>
-</details>
-<details class="paper-card" id="kw-2">
-<summary>
-  <div class="card-body">
-    <div class="card-num">K2 · arXiv:2612.13687 · astro-ph.CO</div>
-    <div class="card-title">DESIgning the Multimodal Cosmos: constrained realization of CMB lensing, galaxy weak lensing, and kSZ from neural reconstruction of DESI DR1 LRGs</div>
-    <div class="card-title-cn">设计多模态宇宙：由 DESI DR1 LRG 神经重构约束实现 CMB 透镜、星系弱透镜与 kSZ</div>
-    <div class="card-authors">Adrian E. Bayer, Daniel J. Eisenstein, Liam Parker</div>
-    <div class="card-oneline">💡 作者用 LiFT 神经网络从 DESI DR1 LRG 重构初始条件并做 N 体演化，首次给出 DESI 约束实现，其预测物质分布在 Planck PR4 与 ACT DR6 透镜图中以 S/N 16.0 和 19.3 被探测到。</div>
-  </div>
-  <div class="c-side">
-    <span class="kw">关键词：暗能量</span>
-  </div>
-</summary>
-<div class="detail">
-  <h4>速览</h4><p>约束实现（constrained realization）把特定观测到的星系位置反推为初始条件，再正向演化，从而给出与观测一致的三维物质场，可用于预测其他探针并做联合检验。此前这类工作多基于 SDSS 等较浅巡天，DESI DR1 的 LRG 样本体积更大、红移更高，但尚未有对应的约束实现，因此缺少一个能把 DESI 成团与 CMB 透镜、弱透镜、kSZ 放在同一物质场下比对的对象。
-作者用神经隐式场级重构方法 LiFT 从 DESI DR1 LRG 推断初始条件，跑 N 体模拟得到约束的物质密度与速度光锥，并据此预测 CMB 透镜、星系剪切和 kSZ 速度模板。预测物质分布在 Planck PR4 与 ACT DR6 CMB 透镜图中分别以 S/N 16.0 和 19.3 被探测到；预测收敛场在 $\ell\approx150$ 附近与这两张图的相关系数为 $r\simeq0.15$ 与 $0.27$；HSC Year 3 星系剪切在不同源红移 bin 提供互补探测。</p>
-<h4>评价</h4><p>【创新点】首个基于 DESI DR1 LRG 的约束实现，并用同一物质场同时预测 CMB 透镜、剪切与 kSZ，跨数据集探测信噪比达到 16–19，给出了 DESI 成团与 CMB 透镜在场级而非仅功率谱级的一致性证据。
-【局限性】相关系数 $r\simeq0.15$–$0.27$ 表明重构只捕捉到大尺度线性部分，非线性与高 $\ell$ 信息有限；结果依赖 LiFT 的重构先验与 N 体分辨率，摘要未给出系统误差预算。
-【对 Rao 的意义】属巡天数据处理与数值宇宙学，与 Rao 的引力热力学、f(Q)/f(T) 理论构造无直接接口；若关注原初手征谱或修改引力增长，这类场级约束实现可作为未来检验修正引力成团预测的数据侧工具。现象学/数据处理类，方法新意有限。</p>
-  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.13687" target="_blank" rel="noopener">arXiv:2612.13687</a></p>
+  <h4>速览</h4><p>共形 bootstrap 已在宇称守恒的三维 CFT 中给出强约束，但宇称破缺情形（如 Chern-Simons-物质理论）的交叉方程结构长期缺乏系统处理。这类理论在凝聚态与全息中都有对应，且宇称破缺会引入新的三点结构，因此值得单独分类并推导。
+作者先对四个守恒流的三点结构做完整分类，导出守恒所允许的独立关联子数据与交叉方程，再数值求解得到应力张量中心荷与算符间隙在 conformal-collider 圆盘上的界。为与 Chern-Simons-物质理论对比，他们计算了单个 Dirac 费米子耦合 Abel 规范场在大能级下的 collider 坐标与中心荷，并用四圈结果确定其 singlet 维数；把展开匹配到对偶 Wilson-Fisher 端点后，用 Padé 估计有限能级理论（含 U(1)$_2$ CFT），发现部分估计在温和物理输入后接近 bootstrap 界饱和。</p>
+<h4>评价</h4><p>【创新点】首次系统分类无宇称三维 CFT 中四个守恒流的三点结构与交叉方程，把 bootstrap 界与 Chern-Simons-物质的大能级展开、四圈 singlet 维数直接对接，U(1)$_2$ 的 Padé 估计接近界饱和是具体新结果。
+【局限性】数值界依赖截断假设与“温和物理输入”，饱和判断并非严格证明；四圈展开只对大能级有效，向有限能级外推的误差未系统控制。
+【对 Rao 的意义】同领域参考。宇称破缺 CFT 的守恒流三点结构分类与 Rao 的宇称奇算符分类、Chern-Simons 对比有形式上的邻近性，但属纯 CFT bootstrap 技术，与引力热力学及课题卡无直接接口。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.11890" target="_blank" rel="noopener">arXiv:2612.11890</a></p>
 </div>
 </details></div>
 
-<div class="archives"><div class="archives-inner"><h3>📚 最近 6 天（滚动保留 6 天）</h3><div class="arc-list"><span class="arc-item arc-current">12月9日（今天）<span class="arc-count">9 篇</span></span><a class="arc-item" href="2026-12-04.html">12月4日<span class="arc-count">14 篇</span></a><a class="arc-item" href="2026-12-03.html">12月3日<span class="arc-count">5 篇</span></a><a class="arc-item" href="2026-12-02.html">12月2日<span class="arc-count">12 篇</span></a><a class="arc-item" href="2026-12-01.html">12月1日<span class="arc-count">17 篇</span></a><a class="arc-item" href="2026-11-25.html">11月25日<span class="arc-count">17 篇</span></a></div></div></div>
+<div class="archives"><div class="archives-inner"><h3>📚 最近 6 天（滚动保留 6 天）</h3><div class="arc-list"><span class="arc-item arc-current">12月9日（今天）<span class="arc-count">8 篇</span></span><a class="arc-item" href="2026-12-04.html">12月4日<span class="arc-count">14 篇</span></a><a class="arc-item" href="2026-12-03.html">12月3日<span class="arc-count">4 篇</span></a><a class="arc-item" href="2026-12-02.html">12月2日<span class="arc-count">10 篇</span></a><a class="arc-item" href="2026-12-01.html">12月1日<span class="arc-count">13 篇</span></a><a class="arc-item" href="2026-11-25.html">11月25日<span class="arc-count">14 篇</span></a></div></div></div>
 
 <div class="footer">
   由 Kimi 生成 · <a href="index.html">存档索引</a> · 2026年12月09日 · 数据来自 <a href="https://arxiv.org" target="_blank" rel="noopener">arxiv.org</a>
