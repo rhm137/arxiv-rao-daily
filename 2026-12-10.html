@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>arXiv 每日精选 — 2026-12-10</title>
+<style>
+:root {
+    --bg:#fafaf8; --card-bg:#ffffff; --text:#2c2c2c; --text-secondary:#666;
+    --accent:#2563eb; --accent-light:#eff6ff; --border:#e5e7eb;
+    --tag-bg:#f3f4f6; --tag-text:#4b5563;
+    --must:#dc2626; --s7:#d97706; --s6:#059669; --s5:#6b7280;
+    --shadow:0 1px 3px rgba(0,0,0,0.08); --radius:8px;
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:"SF Mono","Fira Code","Cascadia Code","Consolas",monospace;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-sans); background:var(--bg); color:var(--text);
+       line-height:1.7; -webkit-font-smoothing:antialiased; }
+.cover { max-width:800px; margin:64px auto 48px; text-align:center; padding:0 24px; }
+.cover .badge { display:inline-block; background:var(--accent); color:#fff; font-size:13px;
+    font-weight:600; letter-spacing:.08em; padding:6px 20px; border-radius:100px; margin-bottom:24px; }
+.cover h1 { font-size:36px; font-weight:700; margin-bottom:8px; color:#111; }
+.cover .date { font-size:18px; color:var(--text-secondary); margin-bottom:32px; }
+.stats { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.stat-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px 32px; min-width:140px; box-shadow:var(--shadow); }
+.stat-card .num { font-size:32px; font-weight:700; color:var(--accent); }
+.stat-card .label { font-size:13px; color:var(--text-secondary); margin-top:4px; }
+.cover .src { margin-top:20px; font-size:13px; color:var(--text-secondary); }
+.toc-section { max-width:800px; margin:0 auto 40px; padding:0 24px; }
+.toc-section h2 { font-size:20px; font-weight:700; color:#111; margin-bottom:8px;
+    padding-bottom:8px; border-bottom:2px solid var(--border); }
+.toc-group { font-size:13px; font-weight:600; color:var(--text-secondary); letter-spacing:.06em; margin:16px 0 10px; }
+.toc-group .en { font-weight:400; margin-left:6px; letter-spacing:.1em; }
+.toc-list { display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; list-style:none; }
+.toc-list li { font-size:14px; line-height:1.6; }
+.toc-list a { color:var(--accent); text-decoration:none; display:flex; align-items:baseline; gap:6px; }
+.toc-list a:hover { text-decoration:underline; }
+.toc-list .toc-num { font-family:var(--font-mono); font-size:12px; color:var(--text-secondary);
+    min-width:28px; flex-shrink:0; }
+.papers { max-width:800px; margin:0 auto 16px; padding:0 24px; }
+.sec-head { max-width:800px; margin:48px auto 16px; padding:0 24px; }
+.sec-head h2 { font-size:20px; font-weight:700; color:#111; padding-bottom:8px; border-bottom:2px solid var(--border); }
+.sec-head .sub { font-size:13px; color:var(--text-secondary); margin-top:6px; }
+.paper-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
+    margin-bottom:16px; box-shadow:var(--shadow); overflow:hidden; }
+.paper-card summary { padding:20px 24px; cursor:pointer; list-style:none; display:flex;
+    align-items:flex-start; gap:12px; user-select:none; }
+.paper-card summary::-webkit-details-marker { display:none; }
+.paper-card summary::before { content:"▶"; font-size:11px; color:var(--text-secondary);
+    flex-shrink:0; margin-top:5px; transition:transform .2s; display:inline-block; }
+.paper-card[open] summary::before { transform:rotate(90deg); }
+.paper-card .card-body { flex:1; min-width:0; }
+.paper-card .card-num { font-family:var(--font-mono); font-size:12px; color:var(--text-secondary); margin-bottom:4px; }
+.paper-card .card-title { font-size:16px; font-weight:600; color:#111; margin-bottom:4px; line-height:1.5; }
+.paper-card .card-title-cn { font-size:14px; font-weight:500; color:var(--text); margin-bottom:4px; }
+.paper-card .card-authors { font-size:13px; color:var(--text-secondary); margin-bottom:4px; }
+.paper-card .card-oneline { font-size:13px; color:var(--text-secondary); }
+.paper-card .c-side { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; padding-top:2px; }
+.score { font-size:12px; font-weight:700; border:1px solid currentColor; border-radius:100px;
+    padding:1px 10px; background:#fff; }
+.s8 { color:var(--must); } .s7 { color:var(--s7); } .s6 { color:var(--s6); } .s5 { color:var(--s5); }
+.must { background:var(--must); color:#fff; font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px; }
+.rel { font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px; border:1px solid currentColor; }
+.rel-collision { color:var(--must); } .rel-neighbor { color:var(--s7); } .rel-field { color:var(--s5); }
+.kw { font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px;
+    border:1px solid var(--accent); color:var(--accent); }
+.paper-card.collision { border-left:3px solid var(--must); }
+.paper-card .detail { padding:0 24px 24px; border-top:1px solid var(--border); }
+.paper-card .detail h4 { font-size:14px; font-weight:600; color:var(--accent); margin:20px 0 8px; }
+.paper-card .detail p { font-size:14px; color:var(--text); line-height:1.8; margin-bottom:12px; }
+.detail .action-box { background:#fef2f2; border:1px solid #fecaca; border-radius:var(--radius);
+    padding:10px 14px; margin:12px 0; font-size:13.5px; }
+.abs-details { margin:14px 0 4px; border:1px dashed var(--border); border-radius:var(--radius); padding:8px 14px; }
+.abs-details summary { font-size:12.5px; color:var(--text-secondary); cursor:pointer; padding:0; display:block; border:none; }
+.abs-details summary::before { content:""; }
+.abs-details p { font-size:13px; color:var(--text-secondary); margin-top:8px; }
+.src-link { margin-top:16px; font-size:13px; color:var(--text-secondary); }
+.src-link a { color:var(--accent); text-decoration:none; }
+.radar-note { max-width:800px; margin:0 auto 24px; padding:0 24px; font-size:13px; color:var(--text-secondary); }
+.archives { max-width:800px; margin:24px auto 0; padding:0 24px; }
+.archives-inner { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:20px 24px; text-align:center; }
+.archives h3 { font-size:15px; font-weight:600; color:#111; margin-bottom:14px; }
+.arc-list { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.arc-item { display:inline-block; font-size:14px; padding:8px 16px; border-radius:100px;
+    text-decoration:none; color:var(--accent); background:var(--accent-light); border:1px solid #dbeafe; }
+a.arc-item:hover { background:#dbeafe; }
+.arc-item.arc-current { color:#fff; background:var(--accent); border-color:var(--accent); font-weight:600; }
+.arc-count { font-size:12px; color:var(--text-secondary); margin-left:6px; font-weight:400; }
+.arc-item.arc-current .arc-count { color:#bfdbfe; }
+.footer { text-align:center; padding:40px 24px; font-size:13px; color:var(--text-secondary); }
+.footer a { color:var(--accent); text-decoration:none; }
+@media (max-width:600px) {
+    .toc-list { grid-template-columns:1fr; }
+    .cover h1 { font-size:26px; }
+    .stats { gap:8px; }
+    .stat-card { padding:14px 20px; min-width:100px; }
+    .stat-card .num { font-size:24px; }
+    .paper-card summary { padding:16px 18px; }
+    .paper-card .detail { padding:0 18px 18px; }
+}
+</style>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'summary', 'details'] },
+  startup: { ready() {
+      MathJax.startup.defaultReady();
+      document.querySelectorAll('details.paper-card').forEach(function(el) {
+        el.addEventListener('toggle', function() {
+          if (el.open) { MathJax.typesetPromise([el.querySelector('.detail')]); }
+        });
+      });
+  } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+<header class="cover">
+  <div class="badge">GR-QC · HEP-TH · ASTRO-PH.CO</div>
+  <h1>arXiv 每日精选</h1>
+  <p class="date">2026年12月10日</p>
+  <div class="stats">
+    <div class="stat-card"><div class="num">3</div><div class="label">核心精读 · ⭐2 必读</div></div>
+    <div class="stat-card"><div class="num">4</div><div class="label">领域动态</div></div>
+    <div class="stat-card"><div class="num">2</div><div class="label">名词推荐</div></div>
+  </div>
+  <p class="src">来源：gr-qc 25 · hep-th 25 · astro-ph.CO 11　·　按 Rao 的研究画像匹配</p>
+</header>
+
+<section class="toc-section">
+  <h2>📋 目录</h2>
+  <p class="toc-group">核心精读<span class="en">CORE</span></p>
+  <ol class="toc-list"><li><a href="#paper-1"><span class="toc-num">01.</span>各向异性如何改变标量—非度规引力的相图？</a></li><li><a href="#paper-2"><span class="toc-num">02.</span>GEVAG-Kerr 黑洞的视界分支、几何与热力学</a></li><li><a href="#paper-3"><span class="toc-num">03.</span>共形 Killing 引力中带电黑洞的相变与 Joule–Thomson 膨胀</a></li></ol>
+  <p class="toc-group">领域动态<span class="en">FIELD RADAR</span></p><ol class="toc-list"><li><a href="#radar-1"><span class="toc-num">R1</span>mimetic Eddington 启发的 Born-Infeld 引力中非度规性诱导的黑洞光学膨胀</a></li><li><a href="#radar-2"><span class="toc-num">R2</span>用 CMB 测量宇宙双折射时的偏振定标张力</a></li><li><a href="#radar-3"><span class="toc-num">R3</span>Horndeski 幂律暴胀中由平直空间振幅 bootstrap 领头标量双谱</a></li><li><a href="#radar-4"><span class="toc-num">R4</span>分数全息 $f(R)$ 引力研究</a></li></ol>
+  <p class="toc-group">名词推荐<span class="en">KEYWORD PICKS</span></p><ol class="toc-list"><li><a href="#kw-1"><span class="toc-num">K1</span>黑洞微观态的非线性动力学</a></li><li><a href="#kw-2"><span class="toc-num">K2</span>标量厚膜中非最小耦合物质场的共振</a></li></ol>
+</section>
+
+<div class="papers">
+<details class="paper-card" id="paper-1">
+<summary>
+  <div class="card-body">
+    <div class="card-num">#1 · arXiv:2612.14217 · gr-qc</div>
+    <div class="card-title">How anisotropy alters the phase portraits of scalar-non-metricity gravity?</div>
+    <div class="card-title-cn">各向异性如何改变标量—非度规引力的相图？</div>
+    <div class="card-authors">Nur Aisyah Ibrahim, Ghulam Murtaza, Avik De, Tee-How Loo</div>
+    <div class="card-oneline">💡 该文在 Bianchi I 背景下对非最小耦合标量—非度规引力做全局动力学分析，发现两族联络都给出从剪切主导刚性期到稳定 de Sitter 吸引子的可行宇宙史。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s8">8.0</span>
+    <span class="must">必读</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4>
+  <p>标量—张量型对称远平行（f(Q)）引力的宇宙学动力学已有大量各向同性背景下的相空间研究，但非度规引力中仿射联络的自由度在非均匀/各向异性背景下如何改变相图结构仍不清楚。Bianchi I 背景会引入剪切变量，而联络分支（相容联络的若干类）与剪切耦合可能产生各向同性分析看不到的临界点与吸引子，因此值得做全局分析。
+作者取指数势标量场经幂律函数非最小耦合非度规标量 Q，在 Bianchi I 背景中列出若干相容联络类，选其中两类用 H 归一化无量纲变量加 Poincaré 紧化，对有限与无穷远区域做完整动力学系统分析。结果显示两类联络的相空间都支持可行宇宙史：早期各向异性、剪切主导的刚性期，经暂态减速的物质样时期，最终落入稳定各向同性 de Sitter 吸引子解释晚期加速；无穷远临界点多为不稳定，对应 Big Rip、Big Crunch 及额外物质主导减速态。作者指出需用晚期观测与 CMB 各向异性上限约束联络参数。</p>
+  <h4>评价</h4>
+  <p>【创新点】把 f(Q) 型标量—非度规引力的动力学系统分析从 FLRW 推广到 Bianchi I，并显式区分两类相容联络，用 Poincaré 紧化给出无穷远临界点的奇点类型（Big Rip/Big Crunch），比只做有限临界点的各向同性分析更完整。
+【局限性】只分析了两类联络，未覆盖全部相容联络类；指数势加幂律耦合是特设选取，结论对势形状与耦合指数的稳健性未检验；de Sitter 吸引子的各向同性稳定性只在线性层面，且未与 CMB 各向异性上限做定量对照。
+【对 Rao 的意义】直接对应 P2（f(Q) 宇宙学 P-V 临界与允许变分）与长期主线中的联络分支意识：该文示范了如何在非度规引力中把联络类当作独立分支处理，并把剪切纳入相空间。其 H 归一化变量与紧化流程可迁移到 P1 的 NYTG 不规则联络宇宙学背景分析。</p>
+  <h4>🎓 Rao 可以学到什么</h4>
+  <p>可借用：Bianchi I 下 f(Q) 的 H 归一化变量定义（含剪切变量 Σ）与 Poincaré 紧化处理无穷远临界点的标准流程；注意该文把不同相容联络当作不同理论分支，这与 Rao 在 P1 中处理 NYTG 不规则联络的做法同构，可对照其分支标记方式。需警惕：f(Q) 中联络分支的选取会改变 Q 的表达式与场方程，比较不同文献的临界点前须先核对联络约定（尤其是非零联络分量假设）。</p>
+  <h4>💡 推荐课题</h4>
+  <p>课题一（接 P2）：把该文的两类联络相空间分析扩展到含 P-V 临界点的热力学层面，检验 de Sitter 吸引子附近是否存在物理允许的临界点，第一步是复现其无量纲方程组并加入温度—熵变量。课题二（接 P1）：在 NYTG 不规则联络的 Bianchi I 背景中套用同一紧化流程，第一步写出该联络下的 Q 与剪切耦合项。</p>
+  <details class="abs-details"><summary>英文摘要原文</summary><p>arXiv:2612.14217v1 Announce Type: new Abstract: We investigate the cosmological dynamics of a scalar-tensor extension of symmetric teleparallel gravity in which a scalar field, endowed with an exponential potential, is non-minimally coupled to the non-metricity scalar through a power-law function. In a homogeneous but anisotropic Bianchi Type-I background, several different classes of compatible affine connections arise, each yielding a distinct cosmological scenario. Employing $H$-normalized dimensionless variables and Poincar\'e compactification, we carry out a global dynamical-systems analysis of two particular classes of connections, covering both the finite and asymptotic regimes. In both classes, the phase space supports a physically viable cosmic history: an early-time anisotropic, shear-dominated stiff epoch, a transient decelerating matter-like era, and a stable isotropic de Sitter attractor that accounts for late-time acceleration. The critical points at infinity are predominantly unstable and are associated with Big Rip and Big Crunch singularities, together with additional matter-dominated decelerating states. Confronting these models with late-time probes and CMB anisotropy bounds will be essential to constrain the connection parameters and test their phenomenological viability.</p></details>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.14217" target="_blank" rel="noopener">arXiv:2612.14217</a></p>
+</div>
+</details>
+<details class="paper-card" id="paper-2">
+<summary>
+  <div class="card-body">
+    <div class="card-num">#2 · arXiv:2612.15440 · gr-qc · hep-th</div>
+    <div class="card-title">Horizon Branches, Geometry, and Thermodynamics of GEVAG-Kerr Black Holes</div>
+    <div class="card-title-cn">GEVAG-Kerr 黑洞的视界分支、几何与热力学</div>
+    <div class="card-authors">Qiao Qin, Yen Chin Ong</div>
+    <div class="card-oneline">💡 该文在广义熵+变 G 框架下构造 Kerr 型黑洞族，发现对数熵修正使相同输入参数产生不同几何，且几何自旋应为 a/(G_eff M) 而非 a/(GM)。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s8">8.0</span>
+    <span class="must">必读</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4>
+  <p>广义熵与变引力耦合（G）框架把视界熵修正与有效引力耦合联系起来，已在静态球对称黑洞中产生丰富热力学结构，但旋转情形下熵修正如何影响视界几何、分支结构与第一定律可积性尚缺系统研究。Kerr 背景中自旋与质量的组合决定视界存在条件，若 G 变成视界定义的量，几何自旋的定义本身就需要重新审视，这直接关系到第一定律能否积分。
+作者在 GEVAG 框架下构造 Kerr 型黑洞族：修正视界熵定义视界处有效引力耦合 G_eff，它在每个稳态 Kerr 度规中是常数参数，但在解族中随参数变化。对对数熵修正，相同输入参数可给出不同 Kerr 几何，分支合并与几何极端性不是同一件事，温度与欧氏可嵌入性差异显著；关键结果是几何自旋应为 a/(G_eff M) 而非 a/(GM)。比较两种近视界延拓后发现，表面引力与第一定律可积性依赖视界面积如何延拓到视界外，不同解之间守恒荷的解释仍是开放问题。</p>
+  <h4>评价</h4>
+  <p>【创新点】把 GEVAG 框架从静态推广到 Kerr，并指出几何自旋须用 G_eff 重定义（a/(G_eff M)），这是对“变 G 下旋转参数含义”的实质性澄清；同时区分分支合并与几何极端性，说明二者在修正熵下不再重合。
+【局限性】只处理对数熵修正这一特例；G_eff 在每个解中是常数、只在解族间变化，属于“半变 G”处理，未给出动力学变 G 的协变表述；第一定律可积性依赖近视界延拓的选择，说明结果对延拓方案敏感，守恒荷解释未定。
+【对 Rao 的意义】直接落在引力热力学主线（Wald 熵、第一定律、系综）上：该文关于“视界面积延拓方式决定表面引力与可积性”的讨论，与 Rao 在协变荷/辛势边界歧义上的关注同源，可作为修正熵下第一定律不唯一性的具体案例。</p>
+  <h4>🎓 Rao 可以学到什么</h4>
+  <p>可学到：修正熵下几何自旋须用有效耦合重定义，比较不同文献的 Kerr 修正解时须先确认其自旋变量是 a/(GM) 还是 a/(G_eff M)；分支合并≠极端性的判据可借用到 P2 的临界点分析中，区分“热力学临界”与“几何极端”。需警惕：该文 G_eff 是视界定义的常数参数，与动力学变 G 理论的场方程不等价，引用其结论时不能直接套到变 G 宇宙学。</p>
+  <h4>💡 推荐课题</h4>
+  <p>课题（接 P5/协变荷线）：以该文的“面积延拓依赖第一定律可积性”为切入点，检验在 Wald 熵框架下对数修正熵的 Iyer–Wald 荷是否也出现同样的延拓歧义，第一步是在静态球对称解上比较两种近视界延拓给出的 Noether 荷。</p>
+  <details class="abs-details"><summary>英文摘要原文</summary><p>arXiv:2612.15440v1 Announce Type: new Abstract: We investigate the geometrical and thermodynamic properties of Kerr-like black holes in the generalized entropy and varying-$G$ (GEVAG) framework, where modified horizon entropy determines a horizon-defined effective gravitational coupling that enters each stationary Kerr metric as a constant parameter but varies across a family of solutions. For logarithmic entropy corrections, distinct Kerr geometries can arise from identical input parameters, with branch mergers being distinct from geometric extremality, and with markedly different temperatures and Euclidean embeddability properties; in particular, the relevant geometric spin is $a/(G_{\mathrm{eff}}M)$, rather than $a/(GM)$. Comparing two near-horizon extensions, we show that surface gravity and first-law integrability depend on how the horizon area is continued off the horizon, while the precise interpretation of conserved charges across different solutions remains an open question.</p></details>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.15440" target="_blank" rel="noopener">arXiv:2612.15440</a></p>
+</div>
+</details>
+<details class="paper-card" id="paper-3">
+<summary>
+  <div class="card-body">
+    <div class="card-num">#3 · arXiv:2612.14737 · gr-qc</div>
+    <div class="card-title">Phase Transitions and Joule-Thomson Expansion of a Charged Black Hole in Conformal Killing Gravity</div>
+    <div class="card-title-cn">共形 Killing 引力中带电黑洞的相变与 Joule–Thomson 膨胀</div>
+    <div class="card-authors">Yu-Wei Jiang, Zhong-Wen Feng, Long-Xiang Li, Qiu-Zi Gao, Xia Zhou</div>
+    <div class="card-oneline">💡 该文把 CKG 参数当作独立热力学变量建立扩展第一定律，发现候选临界点仅在 −4≤λ̃≤1 存在，且 Joule–Thomson 反演曲线在 λ̃&gt;108 时出现非零压力下界。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s7">7.0</span>
+    
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4>
+  <p>共形 Killing 引力（CKG）是近年提出的修正引力，其场方程含由 Cotton 张量构造的额外项，带电黑洞解的热力学此前只有零散讨论，缺少把 CKG 参数纳入扩展相空间的系统分析。扩展热力学中把理论参数当压强样变量是检验修正项热力学角色（是否产生新临界点、是否改变冷却/加热行为）的标准手段，对 CKG 尚未做过。
+作者把 CKG 参数 λ̃ 作为独立热力学变量，建立扩展第一定律与 Smarr 关系。发现具有正温度与正压强的候选临界点只在 −4≤λ̃≤1 存在；0&lt;λ̃&lt;1 时出现两支候选临界分支，小半径支对应常规小/大黑洞临界点，大半径支限制局域稳定大黑洞支的存在；两支在 λ̃=1 合并，此时临界等温线出现四次极小、相共存所需稳定结构消失，但常规临界点仍保持平均场临界指数。Joule–Thomson 方面，λ̃&gt;108 时反演曲线有非零压力下界，λ̃&lt;−324 时反演曲线非单调；作者导出等焓线与单条反演曲线相交两次的条件，对应先加热、再冷却、再加热的连续阶段。</p>
+  <h4>评价</h4>
+  <p>【创新点】首次把 CKG 参数纳入扩展热力学并给出扩展第一定律与 Smarr 关系，识别出两支候选临界分支及其在 λ̃=1 的合并（临界等温线四次极小），并给出 Joule–Thomson 反演曲线出现压力下界与非单调性的参数区间，比常规 RN-AdS 相图多出参数依赖的结构。
+【局限性】纯现象学热力学分析，未讨论 CKG 场方程的自由度与稳定性（是否含 Ostrogradsky 鬼）；临界点只是“候选”，未验证自由能全局极小与相共存；反演曲线结论依赖把 λ̃ 当压强样变量的特定扩展方案，方案不唯一。
+【对 Rao 的意义】与 P2（f(Q) P-V 临界点的物理允许性）方法同构：都是把理论参数提升为热力学变量后审计临界点是否物理允许。该文“候选临界点需正温度正压强筛选、分支合并处相共存消失”的判据可直接搬到 P2 的 f(Q) 临界点审计中。</p>
+  <h4>🎓 Rao 可以学到什么</h4>
+  <p>可借用：把理论参数当独立热力学变量写扩展第一定律与 Smarr 关系的标准步骤；用“正温度+正压强+自由能全局极小”三重条件筛候选临界点的流程；Joule–Thomson 反演曲线非单调对应多阶段加热/冷却的判据。需警惕：不同文献对 CKG 参数符号与归一化约定不同（λ̃ 的区间 −4≤λ̃≤1 依赖其定义），跨文献比较前须统一。</p>
+  <h4>💡 推荐课题</h4>
+  <p>课题（接 P2）：把该文的三重筛选判据（正温度、正压强、自由能全局极小）用于 f(Q) 宇宙学 P-V 临界点，检验此前报告的临界点是否物理允许，第一步是写出 f(Q) 黑洞的扩展第一定律并扫描参数空间找候选临界分支。</p>
+  <details class="abs-details"><summary>英文摘要原文</summary><p>arXiv:2612.14737v1 Announce Type: new Abstract: We investigate the thermodynamic phase transitions, critical behavior, and Joule-Thomson expansion of a charged black hole in conformal Killing gravity (CKG). Treating the CKG parameter as an independent thermodynamic variable, we establish the extended first law and Smarr relation. We find that candidate critical points with positive temperature and pressure exist only for $-4\leq\tilde{\lambda}\leq1$. For $0<\tilde{\lambda}<1$, two candidate critical branches emerge with distinct thermodynamic stability properties. The small-radius branch corresponds to the conventional small/large black hole critical point, whereas the large-radius branch limits the existence of the locally stable large black hole branch. The two candidate critical branches merge at $\tilde{\lambda}=1$, where the critical isotherm develops a quartic minimum and the stability structure required for phase coexistence disappears. Nevertheless, the conventional critical points retain the mean-field critical exponents. For Joule-Thomson expansion, the inversion curve has a nonzero lower pressure bound for $\tilde{\lambda}>108$ and becomes nonmonotonic for $\tilde{\lambda}<-324$. We derive the conditions under which an isenthalpic curve intersects a single inversion curve twice, leading to successive stages of heating, cooling, and reheating. These results show that the CKG correction alters both the equilibrium phase structure of the charged black hole studied here and its heating and cooling behavior during isenthalpic expansion.</p></details>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.14737" target="_blank" rel="noopener">arXiv:2612.14737</a></p>
+</div>
+</details></div>
+
+<div class="sec-head"><h2>📡 领域动态 · 修正引力宇宙学</h2></div><div class="papers">
+<details class="paper-card " id="radar-1">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R1 · arXiv:2612.14502 · f(Q)/STG</div>
+    <div class="card-title">Black Hole Optical Expansion Induced by Nonmetricity in Mimetic Eddington-Inspired Born-Infeld Gravity</div>
+    <div class="card-title-cn">mimetic Eddington 启发的 Born-Infeld 引力中非度规性诱导的黑洞光学膨胀</div>
+    <div class="card-authors">Zi-Chao Lin, Hao Yu, Jin Li</div>
+    <div class="card-oneline">💡 论文证明 mimetic EiBI 引力在真空中维持非平凡仿射结构，使中性黑洞阴影因非度规性而外扩，并用 12 个超大质量黑洞观测检验。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s6">6.0</span>
+    <span class="rel rel-neighbor">近邻</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>在 EiBI 引力中，黑洞阴影的膨胀被视为非度规性的观测印记；但标准 EiBI 中该效应需要外部物质源，对天体物理上现实的中性真空黑洞会消失，因此此前缺乏可观测通道。本文要回答的是：能否让真空本身携带非平凡仿射结构，从而恢复这一效应。
+作者在 mimetic EiBI 框架下，于低曲率近似给出领头 Born-Infeld 修正，发现物质场与仿射联络的耦合会改变粒子轨迹：圆轨道向外位移、光学像整体膨胀。薄盘发射模型的数值光线追踪显示，光球与最内稳定圆轨道（ISCO）同时外移，阴影整体变大，且该结论在不同盘截断下稳健。摘要末尾提到使用 12 个超大质量黑洞（具体约束结果被截断，未给出数值）。</p>
+<h4>评价</h4><p>【创新点】把 mimetic 约束引入 EiBI，使真空获得非平凡仿射结构，从而绕开标准 EiBI 中“中性真空黑洞无阴影膨胀”的障碍，并用光线追踪给出光球与 ISCO 同时外移的稳健图像。
+【局限性】核心结果建立在低曲率近似与薄盘发射模型上，阴影膨胀幅度与盘截断、吸积模型退化；摘要未给出 12 个源的定量约束数值，观测检验的强度无法评估。
+【对 Rao 的意义】属 f(Q)/STG 与 metric-affine 近邻：mimetic 约束标量-张量与联络分支的处理方式，可与 P2 中 f(Q) 联络分支、允许变分的讨论对照；其“真空仿射结构改变测地线”的机制也值得在 P1 的不规则联络背景中留意。现象学味道较重，但几何侧的处理有参考价值。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.14502" target="_blank" rel="noopener">arXiv:2612.14502</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-2">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R2 · arXiv:2612.13768 · 宇称破缺引力</div>
+    <div class="card-title">Polarization Calibration Tensions in Cosmic Birefringence Measurements Using the CMB</div>
+    <div class="card-title-cn">用 CMB 测量宇宙双折射时的偏振定标张力</div>
+    <div class="card-authors">Anto I. Lonappan, Brian Keating, Kam Arnold</div>
+    <div class="card-oneline">💡 论文改用 ACT 仪器定标传递到 Planck，得到 $eta_{m Planck}=0.05^\circ\pm0.12^\circ$，表明此前 $4.8\sigma$ 的宇宙双折射证据受偏振角定标方法限制。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">5.0</span>
+    <span class="rel rel-neighbor">近邻</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>宇宙双折射此前在 ACT 与 Planck 联合分析中以 $4.8\sigma$ 显著性被报道，其关键步骤是用银河尘埃定标 Planck、用光学模型定标 ACT。若定标本身有系统偏差，就会伪装成均匀的宇宙旋转，因此定标方法直接决定该信号的可信度。
+本文不用银河尘埃，而是通过交叉谱把 ACT 的仪器定标传递到 Planck，从而分离两台仪器的偏振角定标偏移与均匀宇宙旋转。新方法在全部 19 张图的相对角上与先前联合分析一致，但用 ACT 定标 Planck 给出 $eta_{m Planck}=0.05^\circ\pm0.12^\circ$；分别用 ACT 90 GHz 与 150 GHz 定标 Planck，得到的双折射角在 $2.6\sigma$ 上不一致。结论是当前双折射证据受偏振角定标方法与不确定度限制。</p>
+<h4>评价</h4><p>【创新点】用 ACT–Planck 交叉谱替代银河尘埃定标，把仪器相对偏振角与宇宙旋转解耦；19 张图相对角与旧分析一致却给出接近零的 $eta_{m Planck}$，并暴露 90/150 GHz 通道间 $2.6\sigma$ 的内部张力。
+【局限性】结论依赖 ACT 光学模型与交叉谱估计的无偏性；只涉及 ACT 与 Planck 两组数据，未纳入其他偏振定标源（如 tau 子或射电源），因此不能排除残余系统误差。
+【对 Rao 的意义】直接关系宇称破缺引力主线：CMB TB/EB 旋转角是约束 Chern–Simons/Nieh–Yan 类模型的观测入口，此文说明该观测量当前被定标系统误差主导，Rao 在评估此类约束时应把 $eta$ 的系统误差预算纳入，而非直接引用 $4.8\sigma$。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.13768" target="_blank" rel="noopener">arXiv:2612.13768</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-3">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R3 · arXiv:2612.13826 · 标量-张量/修正引力宇宙学一般项</div>
+    <div class="card-title">Bootstrapping the leading scalar bispectrum from flat-space amplitudes in Horndeski power-law inflation</div>
+    <div class="card-title-cn">Horndeski 幂律暴胀中由平直空间振幅 bootstrap 领头标量双谱</div>
+    <div class="card-authors">Yulia A. Ageeva, Maxim A. Stepanov</div>
+    <div class="card-oneline">💡 论文在 cubic Horndeski 幂律暴胀中证明背景动力学挑出唯一被小声速增强的三次相互作用，其动量结构由 EFT 固定、归一化由单个平直空间振幅确定。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">5.0</span>
+    <span class="rel rel-neighbor">近邻</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>宇宙学 bootstrap 试图用对称性加解析性重建原初关联函数，但领头总能量奇点与软一致性关系一般不足以唯一确定双谱，需要额外输入。本文问的是：平直空间散射振幅能在多大程度上补上这一缺口。
+作者在 boostless 宇宙学 bootstrap 框架下研究 cubic Horndeski 引力的幂律暴胀，证明背景动力学把三次相互作用隔离为唯一在小声速极限下被增强的项：其导数结构固定动量依赖，整体归一化由单个平直空间振幅的极限确定。由此无需计算完整的宇宙学时间积分即可重建领头标量双谱，结果与已有直接计算一致，说明 EFT 与宇宙学 bootstrap 可联合约束超出软极限的原初非高斯性。</p>
+<h4>评价</h4><p>【创新点】把“背景动力学挑出唯一增强相互作用”与“平直空间振幅定归一化”两步结合，绕开完整时间积分得到与直接计算一致的双谱，给出了软极限之外的可操作重建路径。
+【局限性】限定在幂律暴胀与 cubic Horndeski、小 sound-speed 增强区；对更一般背景或多重增强项是否仍唯一，摘要未说明，适用面较窄。
+【对 Rao 的意义】属标量-张量暴胀微扰方法学：其“EFT 算符筛选 + 振幅定系数”的思路可迁移到 P1 中 NYTG 宇宙标量—张量纠缠的微扰谱计算，用于判断哪些算符主导非高斯性；但本文不涉及联络分支或宇称破缺，属方法参考。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.13826" target="_blank" rel="noopener">arXiv:2612.13826</a></p>
+</div>
+</details>
+<details class="paper-card " id="radar-4">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R4 · arXiv:2612.14677 · 修正引力宇宙学一般项</div>
+    <div class="card-title">Study of Fractional Holographic $f(R)$ Gravity</div>
+    <div class="card-title-cn">分数全息 $f(R)$ 引力研究</div>
+    <div class="card-authors">Chayan Ranjit, Prabir Rudra, Sujata Kundu</div>
+    <div class="card-oneline">💡 论文以分数全息暗能量重构 metric $f(R)$ 引力，得到精确解析解，并证明模型从物质主导排斥子演化到稳定的晚期 de Sitter 吸引子。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">4.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>全息暗能量与 $f(R)$ 重构是解释晚期加速膨胀的常见路线，但多数重构只做数值拟合，缺少精确解与完整相空间分析，模型是否真正回到广义相对论也常未交代。
+本文在空间平坦 FLRW 中，用 Hubble 视界红外的分数全息暗能量（FHDE）驱动 metric $f(R)$ 重构：令几何暗能量部分等于 FHDE 能量密度，得到非齐次 Euler–Cauchy 方程的精确解析解；施加今日有效引力耦合归一化，使模型在适当极限下平滑回到 GR 并满足局域引力约束。作者用膨胀归一化变量构造二维自治动力系统，识别出不稳定的物质主导过去排斥子与稳定的晚期 de Sitter 吸引子，并用减速参数、有效状态方程、$Om$ 与 Statefinder 诊断检验演化历史。</p>
+<h4>评价</h4><p>【创新点】给出 FHDE 驱动 $f(R)$ 重构的精确解析解而非数值拟合，并配套完整二维自治系统与 GR 极限归一化，比同类重构更自洽。
+【局限性】现象学类，方法新意有限：分数全息截断与 $f(R)$ 形式的选取缺乏第一性原理依据，未做扰动层稳定性（如 $f_{RR}>0$、鬼不出现）与观测数据拟合的定量检验。
+【对 Rao 的意义】同领域参考：其“几何 sector 等于暗能量密度 → 反解 $f(R)$”的重构流程与自治系统稳定性分析，可与 P2 中 f(Q) P-V 临界点稳定性分析的形式对照；但属现象学拟合，方法借鉴价值大于物理结论。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.14677" target="_blank" rel="noopener">arXiv:2612.14677</a></p>
+</div>
+</details></div>
+<div class="sec-head"><h2>🔑 名词推荐</h2><p class="sub">Kaluza-Klein</p></div><div class="papers">
+<details class="paper-card" id="kw-1">
+<summary>
+  <div class="card-body">
+    <div class="card-num">K1 · arXiv:2612.13853 · gr-qc · astro-ph.HE · hep-ph · hep-th</div>
+    <div class="card-title">Nonlinear dynamics of black-hole microstates</div>
+    <div class="card-title-cn">黑洞微观态的非线性动力学</div>
+    <div class="card-authors">Alexandru Dima, Marco Melis, Paolo Pani</div>
+    <div class="card-oneline">💡 首次对超引力中黑洞微观态几何做非线性数值演化，发现所有已知非超对称孤子都不稳定，会膨胀、迁移或坍缩成黑弦。</div>
+  </div>
+  <div class="c-side">
+    <span class="kw">关键词：Kaluza-Klein</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>fuzzball 图像用一族光滑、无视界的微观态几何替代黑洞视界，从而在无奇点、无信息丢失的前提下解释 Bekenstein-Hawking 熵。但要让这一图像描述真实黑洞，微观态不仅要携带与黑洞相同的电荷，还必须在动力学上稳定；此前这一问题只在线性层面被讨论过，非线性演化完全空白，而线性稳定性并不能保证非线性下的存活。
+本文首次对超引力中的黑洞微观态几何做非线性演化：把五维孤子的数值相对论模拟与新构造的解结合，并给出一个解析的转折点（turning-point）稳定性判据。结果是所有已知的、与黑洞同电荷的非超对称孤子都不稳定——其 Kaluza-Klein 气泡要么膨胀、要么迁移到稳定的无视界分支、要么坍缩成黑弦；部分情形下增长率与末态由约化理论隐藏的对偶性固定，呈现普适性。这些快速、爆发式的失稳表明这类微观态具有高度相干的集体行为。</p>
+<h4>评价</h4><p>【创新点】把 fuzzball 微观态的动力学可行性问题从线性层面推进到首个非线性演化，并给出解析转折点判据；结论是全部已知非超对称同电荷孤子失稳，且部分增长率与末态由隐藏对偶性固定，这比逐例数值结果更强。
+【局限性】只覆盖超引力中已知的、与黑洞同电荷的非超对称孤子，超对称分支与更一般微观态未涉及；五维数值相对论的可及参数范围有限，结论能否外推到真实天体黑洞的微观态系综仍是开放问题。
+【对 Rao 的意义】属黑洞熵微观解释与全息方向的背景性进展，与引力热力学主线（Wald 熵、广义熵/islands）是同一大问题的不同进路；其“稳定性判据 + 非线性演化”的思路可类比到 Rao 关心的联络分支稳定性审计（Q1），但方法本身（数值相对论）不在 Rao 工具链内。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.13853" target="_blank" rel="noopener">arXiv:2612.13853</a></p>
+</div>
+</details>
+<details class="paper-card" id="kw-2">
+<summary>
+  <div class="card-body">
+    <div class="card-num">K2 · arXiv:2612.14594 · hep-th</div>
+    <div class="card-title">Resonances of nonminimally coupled matter fields in scalar thick branes</div>
+    <div class="card-title-cn">标量厚膜中非最小耦合物质场的共振</div>
+    <div class="card-authors">Muhammad Taufiqur Rohman</div>
+    <div class="card-oneline">💡 在标量厚膜背景下计算标量与矢量 KK 模的共振谱与寿命，并讨论非最小耦合对共振峰位置和宽度的影响。</div>
+  </div>
+  <div class="c-side">
+    <span class="kw">关键词：Kaluza-Klein</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>厚膜模型中，物质场沿额外维的 Kaluza-Klein 模在膜上的局域化与准束缚（共振）态决定了低能有效理论的样子。此前大量工作集中在最小耦合情形，而物质场通过 Ricci 标量 $R$ 非最小耦合引力时，有效势的形状与共振结构会如何改变，尚缺乏系统扫描。
+本文在标量厚膜背景下研究标量、矢量、旋量三类物质场的 KK 模，均取与 $R$ 的非最小耦合。对标量与矢量场，相应 Schrödinger 型方程的有效势沿额外维呈 $Z_2$ 对称的火山型；作者在原点给定初值、对不同的耦合常数数值求解演化方程，计算相对概率随质量平方的分布，以高概率峰标识共振/准束缚态，再由半高全宽定出各共振态在膜上的寿命 $	au$。对旋量场则考虑两类厚膜背景，因为其有效势剖面不同。</p>
+<h4>评价</h4><p>【创新点】把非最小耦合 $\xi R$ 引入厚膜中三类物质场 KK 模的共振分析，并给出共振寿命的系统数值结果；对旋量场区分两类背景，注意到有效势剖面对共振结构的决定性作用。
+【局限性】纯背景层面的数值扫描，未讨论非最小耦合对膜稳定性、引力自由度或强耦合的反馈；共振判据依赖半高全宽这一数值定义，解析控制不足。
+【对 Rao 的意义】属高维统一/KK 降维雷达方向：非最小耦合改变有效势与模谱的机制，与 Rao 在标量—张量理论中处理耦合项、以及在 SVT 分解中追踪物质—引力混合的做法有方法上的相通之处，可作为厚膜局域化问题的背景参考。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.14594" target="_blank" rel="noopener">arXiv:2612.14594</a></p>
+</div>
+</details></div>
+
+<div class="archives"><div class="archives-inner"><h3>📚 最近 6 天（滚动保留 6 天）</h3><div class="arc-list"><span class="arc-item arc-current">12月10日（今天）<span class="arc-count">9 篇</span></span><a class="arc-item" href="2026-12-09.html">12月9日<span class="arc-count">8 篇</span></a><a class="arc-item" href="2026-12-04.html">12月4日<span class="arc-count">14 篇</span></a><a class="arc-item" href="2026-12-03.html">12月3日<span class="arc-count">4 篇</span></a><a class="arc-item" href="2026-12-02.html">12月2日<span class="arc-count">10 篇</span></a><a class="arc-item" href="2026-12-01.html">12月1日<span class="arc-count">13 篇</span></a></div></div></div>
+
+<div class="footer">
+  由 Kimi 生成 · <a href="index.html">存档索引</a> · 2026年12月10日 · 数据来自 <a href="https://arxiv.org" target="_blank" rel="noopener">arxiv.org</a>
+</div>
+
+</body>
+</html>
