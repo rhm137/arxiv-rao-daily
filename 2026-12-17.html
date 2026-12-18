@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>arXiv 每日精选 — 2026-12-17</title>
+<style>
+:root {
+    --bg:#fafaf8; --card-bg:#ffffff; --text:#2c2c2c; --text-secondary:#666;
+    --accent:#2563eb; --accent-light:#eff6ff; --border:#e5e7eb;
+    --tag-bg:#f3f4f6; --tag-text:#4b5563;
+    --must:#dc2626; --s7:#d97706; --s6:#059669; --s5:#6b7280;
+    --shadow:0 1px 3px rgba(0,0,0,0.08); --radius:8px;
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --font-mono:"SF Mono","Fira Code","Cascadia Code","Consolas",monospace;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-sans); background:var(--bg); color:var(--text);
+       line-height:1.7; -webkit-font-smoothing:antialiased; }
+.cover { max-width:800px; margin:64px auto 48px; text-align:center; padding:0 24px; }
+.cover .badge { display:inline-block; background:var(--accent); color:#fff; font-size:13px;
+    font-weight:600; letter-spacing:.08em; padding:6px 20px; border-radius:100px; margin-bottom:24px; }
+.cover h1 { font-size:36px; font-weight:700; margin-bottom:8px; color:#111; }
+.cover .date { font-size:18px; color:var(--text-secondary); margin-bottom:32px; }
+.stats { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.stat-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px 32px; min-width:140px; box-shadow:var(--shadow); }
+.stat-card .num { font-size:32px; font-weight:700; color:var(--accent); }
+.stat-card .label { font-size:13px; color:var(--text-secondary); margin-top:4px; }
+.cover .src { margin-top:20px; font-size:13px; color:var(--text-secondary); }
+.toc-section { max-width:800px; margin:0 auto 40px; padding:0 24px; }
+.toc-section h2 { font-size:20px; font-weight:700; color:#111; margin-bottom:8px;
+    padding-bottom:8px; border-bottom:2px solid var(--border); }
+.toc-group { font-size:13px; font-weight:600; color:var(--text-secondary); letter-spacing:.06em; margin:16px 0 10px; }
+.toc-group .en { font-weight:400; margin-left:6px; letter-spacing:.1em; }
+.toc-list { display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; list-style:none; }
+.toc-list li { font-size:14px; line-height:1.6; }
+.toc-list a { color:var(--accent); text-decoration:none; display:flex; align-items:baseline; gap:6px; }
+.toc-list a:hover { text-decoration:underline; }
+.toc-list .toc-num { font-family:var(--font-mono); font-size:12px; color:var(--text-secondary);
+    min-width:28px; flex-shrink:0; }
+.papers { max-width:800px; margin:0 auto 16px; padding:0 24px; }
+.sec-head { max-width:800px; margin:48px auto 16px; padding:0 24px; }
+.sec-head h2 { font-size:20px; font-weight:700; color:#111; padding-bottom:8px; border-bottom:2px solid var(--border); }
+.sec-head .sub { font-size:13px; color:var(--text-secondary); margin-top:6px; }
+.paper-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
+    margin-bottom:16px; box-shadow:var(--shadow); overflow:hidden; }
+.paper-card summary { padding:20px 24px; cursor:pointer; list-style:none; display:flex;
+    align-items:flex-start; gap:12px; user-select:none; }
+.paper-card summary::-webkit-details-marker { display:none; }
+.paper-card summary::before { content:"▶"; font-size:11px; color:var(--text-secondary);
+    flex-shrink:0; margin-top:5px; transition:transform .2s; display:inline-block; }
+.paper-card[open] summary::before { transform:rotate(90deg); }
+.paper-card .card-body { flex:1; min-width:0; }
+.paper-card .card-num { font-family:var(--font-mono); font-size:12px; color:var(--text-secondary); margin-bottom:4px; }
+.paper-card .card-title { font-size:16px; font-weight:600; color:#111; margin-bottom:4px; line-height:1.5; }
+.paper-card .card-title-cn { font-size:14px; font-weight:500; color:var(--text); margin-bottom:4px; }
+.paper-card .card-authors { font-size:13px; color:var(--text-secondary); margin-bottom:4px; }
+.paper-card .card-oneline { font-size:13px; color:var(--text-secondary); }
+.paper-card .c-side { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; padding-top:2px; }
+.score { font-size:12px; font-weight:700; border:1px solid currentColor; border-radius:100px;
+    padding:1px 10px; background:#fff; }
+.s8 { color:var(--must); } .s7 { color:var(--s7); } .s6 { color:var(--s6); } .s5 { color:var(--s5); }
+.must { background:var(--must); color:#fff; font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px; }
+.rel { font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px; border:1px solid currentColor; }
+.rel-collision { color:var(--must); } .rel-neighbor { color:var(--s7); } .rel-field { color:var(--s5); }
+.kw { font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px;
+    border:1px solid var(--accent); color:var(--accent); }
+.paper-card.collision { border-left:3px solid var(--must); }
+.paper-card .detail { padding:0 24px 24px; border-top:1px solid var(--border); }
+.paper-card .detail h4 { font-size:14px; font-weight:600; color:var(--accent); margin:20px 0 8px; }
+.paper-card .detail p { font-size:14px; color:var(--text); line-height:1.8; margin-bottom:12px; }
+.detail .action-box { background:#fef2f2; border:1px solid #fecaca; border-radius:var(--radius);
+    padding:10px 14px; margin:12px 0; font-size:13.5px; }
+.abs-details { margin:14px 0 4px; border:1px dashed var(--border); border-radius:var(--radius); padding:8px 14px; }
+.abs-details summary { font-size:12.5px; color:var(--text-secondary); cursor:pointer; padding:0; display:block; border:none; }
+.abs-details summary::before { content:""; }
+.abs-details p { font-size:13px; color:var(--text-secondary); margin-top:8px; }
+.src-link { margin-top:16px; font-size:13px; color:var(--text-secondary); }
+.src-link a { color:var(--accent); text-decoration:none; }
+.radar-note { max-width:800px; margin:0 auto 24px; padding:0 24px; font-size:13px; color:var(--text-secondary); }
+.archives { max-width:800px; margin:24px auto 0; padding:0 24px; }
+.archives-inner { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:20px 24px; text-align:center; }
+.archives h3 { font-size:15px; font-weight:600; color:#111; margin-bottom:14px; }
+.arc-list { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.arc-item { display:inline-block; font-size:14px; padding:8px 16px; border-radius:100px;
+    text-decoration:none; color:var(--accent); background:var(--accent-light); border:1px solid #dbeafe; }
+a.arc-item:hover { background:#dbeafe; }
+.arc-item.arc-current { color:#fff; background:var(--accent); border-color:var(--accent); font-weight:600; }
+.arc-count { font-size:12px; color:var(--text-secondary); margin-left:6px; font-weight:400; }
+.arc-item.arc-current .arc-count { color:#bfdbfe; }
+.footer { text-align:center; padding:40px 24px; font-size:13px; color:var(--text-secondary); }
+.footer a { color:var(--accent); text-decoration:none; }
+@media (max-width:600px) {
+    .toc-list { grid-template-columns:1fr; }
+    .cover h1 { font-size:26px; }
+    .stats { gap:8px; }
+    .stat-card { padding:14px 20px; min-width:100px; }
+    .stat-card .num { font-size:24px; }
+    .paper-card summary { padding:16px 18px; }
+    .paper-card .detail { padding:0 18px 18px; }
+}
+</style>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'summary', 'details'] },
+  startup: { ready() {
+      MathJax.startup.defaultReady();
+      document.querySelectorAll('details.paper-card').forEach(function(el) {
+        el.addEventListener('toggle', function() {
+          if (el.open) { MathJax.typesetPromise([el.querySelector('.detail')]); }
+        });
+      });
+  } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+<header class="cover">
+  <div class="badge">GR-QC · HEP-TH · ASTRO-PH.CO</div>
+  <h1>arXiv 每日精选</h1>
+  <p class="date">2026年12月17日</p>
+  <div class="stats">
+    <div class="stat-card"><div class="num">2</div><div class="label">核心精读</div></div>
+    <div class="stat-card"><div class="num">1</div><div class="label">领域动态</div></div>
+    <div class="stat-card"><div class="num">1</div><div class="label">名词推荐</div></div>
+  </div>
+  <p class="src">来源：gr-qc 25 · hep-th 38 · astro-ph.CO 16　·　按 Rao 的研究画像匹配</p>
+</header>
+
+<section class="toc-section">
+  <h2>📋 目录</h2>
+  <p class="toc-group">核心精读<span class="en">CORE</span></p>
+  <ol class="toc-list"><li><a href="#paper-1"><span class="toc-num">01.</span>黑洞的隐藏电动力学：热力学重构与因果刚性</a></li><li><a href="#paper-2"><span class="toc-num">02.</span>边界项、正则动量与原初曲率扰动的退相干</a></li></ol>
+  <p class="toc-group">领域动态<span class="en">FIELD RADAR</span></p><ol class="toc-list"><li><a href="#radar-1"><span class="toc-num">R1</span>非吸引子常滚暴胀中的对数非高斯性</a></li></ol>
+  <p class="toc-group">名词推荐<span class="en">KEYWORD PICKS</span></p><ol class="toc-list"><li><a href="#kw-1"><span class="toc-num">K1</span>从 M 理论导出 $(\alpha')^2$ 阶的 D-膜作用量</a></li></ol>
+</section>
+
+<div class="papers">
+<details class="paper-card" id="paper-1">
+<summary>
+  <div class="card-body">
+    <div class="card-num">#1 · arXiv:2612.25614 · gr-qc · hep-th</div>
+    <div class="card-title">The Hidden Electrodynamics of Black Holes: Thermodynamic Reconstruction and Causal Rigidity</div>
+    <div class="card-title-cn">黑洞的隐藏电动力学：热力学重构与因果刚性</div>
+    <div class="card-authors">Ariel Guzm\'an</div>
+    <div class="card-oneline">💡 该文证明静态球对称双荷黑洞的Hawking温度对电荷的一、二阶导数可重构非线性电动力学主符号，并给出因果传播判据与临界点界 0&lt;πr_cT_c≤1/3。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s6">6.0</span>
+    
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4>
+  <p>黑洞热力学与底层场论的关系是引力热力学的核心问题：已知温度、熵与第一定律由视界几何决定，但热力学数据能否反推出物质拉氏量的因果结构仍不清楚。对四维爱因斯坦引力耦合正则双不变量非线性电动力学（NLED）的静态球对称双荷黑洞，作者在固定视界面积、压强与物质耦合下，考察Hawking温度对电荷的一阶与二阶导数。结果表明这些导数决定非零对齐背景上的电磁主符号；当 L_S&gt;0 时，对称矩阵束给出非退化因果传播的充要判据，而限制在单一电荷射线及其一阶响应上会留下一个法向本构曲率未定。在普通正温等温临界点，因果性给出尖锐界 0&lt;πr_cT_c≤1/3，饱和时互补偏振的横向速度可任意小但为正。在开凸不变量域上，沿完整直线的仿射上界迫使正则因果拉氏量（L_S&gt;0）为仿射型；有限场区间则保留足够自由度，使同一等电荷 RN-AdS 几何可承载不同光学结构。作者还给出光学唯一性与稳定俘获条件、传播与俘获的尖锐界，并证明固定几何与电荷标定后精确边界返回时间可恢复可及单调支上的法向曲率，但仍有无限维光滑因果理论族在边界射线测量下不可区分；实解析性可恢复共同连通场区间上的曲率唯一性，但更高阶法向本构导数仍不确定。</p>
+  <h4>评价</h4>
+  <p>【创新点】首次把Hawking温度对电荷的导数与NLED主符号的因果结构定量挂钩，给出矩阵束充要判据与临界点界 0&lt;πr_cT_c≤1/3，并证明边界返回时间可反演法向曲率，同时构造出边界测量不可区分的无限维理论族。
+【局限性】结论限于静态球对称双荷、四维爱因斯坦引力与两不变量正则NLED，依赖对齐背景与非零 L_S；光学唯一性需实解析性，且高阶法向本构导数始终不可定，属必要条件式刻画。
+【对 Rao 的意义】直接落在引力热力学“热力学↔场方程”主线，与 P2 的 f(Q) 宇宙学 P-V 临界点物理允许性形成方法对照：临界点处热力学导数约束因果结构的思路可迁移到 f(Q) 联络方程依赖的讨论。</p>
+  <h4>🎓 Rao 可以学到什么</h4>
+  <p>可借用“固定视界面积、压强与耦合下对电荷求温度导数”这一操作，把热力学响应量当作本构函数的探针；矩阵束判据（对称矩阵束非退化 ⇔ 因果传播）是检验修正引力物质扇区双曲性的现成工具。需警惕：L_S&gt;0 是本文因果判据的前提，若 Rao 的模型出现 L_S≤0 或非正则拉氏量，结论不适用；另外“边界返回时间”反演曲率只在单调支成立，不能外推到多支联络。</p>
+  <h4>💡 推荐课题</h4>
+  <p>1) 与 P2 衔接：在 f(Q) 宇宙学 P-V 临界点处，仿照本文“临界点热力学导数 → 因果/稳定性界”的路线，检验临界点附近联络方程是否给出类似 0&lt;πr_cT_c≤1/3 的尖锐约束；第一步计算是写出 f(Q) 黑洞/宇宙学视界温度对电荷或联络参数的导数，并检查其对应的有效主符号。</p><p>2) 与 P5 衔接：把“边界返回时间恢复法向本构曲率”的思路用于动态热流与协变荷通量的关系，检验边界通量测量能否区分不同协变荷定义；第一步是固定静态球对称背景，计算 Iyer-Wald 荷与 Misner-Sharp 能量在边界上的返回时间差。</p>
+  <details class="abs-details"><summary>英文摘要原文</summary><p>arXiv:2612.25614v1 Announce Type: new Abstract: To what extent does the thermodynamics of a black hole determine the field theory that sustains it? For static, spherically symmetric dyonic black holes in four-dimensional Einstein gravity coupled to regular two-invariant nonlinear electrodynamics, we show that independent first- and second-order charge derivatives of the Hawking temperature, at fixed horizon area, pressure, and matter couplings, determine the electromagnetic principal symbol on nonzero aligned backgrounds. For $\mathcal{L}_S>0$, a symmetric matrix pencil provides a necessary and sufficient criterion for nondegenerate causal propagation, while restriction to a single charge ray and its full first-order response leaves one normal constitutive curvature undetermined. At ordinary positive-temperature isothermal critical points, causality yields the sharp bound $0<\pi r_c T_c\leq 1/3$, whose saturation permits an arbitrarily small positive transverse speed of the complementary polarization. On open convex invariant domains, an affine upper bound along a complete line forces a regular causal Lagrangian with $\mathcal{L}_S>0$ to be affine. Finite field intervals, however, retain sufficient constitutive freedom to support distinct optical structures on the same equal-charge Reissner--Nordstr\"om--anti-de Sitter geometry. We establish conditions for optical uniqueness and stable trapping, together with sharp propagation and capture bounds. With the geometry and charge calibration fixed, exact boundary return times recover the normal curvature on the accessible monotone branch. Nevertheless, infinite-dimensional families of smooth causal theories remain indistinguishable through boundary ray measurements despite differing outside the event horizon. Real analyticity restores curvature uniqueness throughout the common connected field interval, but leaves higher normal constitutive derivatives undetermined.</p></details>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.25614" target="_blank" rel="noopener">arXiv:2612.25614</a></p>
+</div>
+</details>
+<details class="paper-card" id="paper-2">
+<summary>
+  <div class="card-body">
+    <div class="card-num">#2 · arXiv:2612.25875 · gr-qc · hep-th</div>
+    <div class="card-title">Boundary terms, momenta, and the decoherence of the primordial curvature perturbation</div>
+    <div class="card-title-cn">边界项、正则动量与原初曲率扰动的退相干</div>
+    <div class="card-authors">Yizhou Lu, Zhu Yi, Fengge Zhang</div>
+    <div class="card-oneline">💡 该文证明单场暴胀中三次边界项会改变正则动量定义并主导超视界曲率扰动纯度损失，改用曲率扰动及其时间导数后边界贡献抵消，一圈退相干参数按 P_ζ(aH/k)^3 无慢滚压低增长。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s6">6.0</span>
+    
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4>
+  <p>作用量中的边界项不影响运动方程，却改变正则动量的定义；在单场暴胀中，三次边界项会把其他傅里叶模混入给定模的正则动量，从而改变被迹掉的自由度，使边界项可能主导超视界曲率扰动的纯度损失。作者转而计算曲率扰动及其时间导数这一对算符的高斯有效纯度，通过二阶求解引力约束证明边界贡献在该算符对中抵消。剩余的一圈退相干参数按 P_ζ(aH/k)^3 增长，没有慢滚压低；对近视界的动量截断，它在视界穿越后约 5–6 个 e-fold 达到 1。作者把这种无压低增长追溯到空间平坦规范下曲率扰动与暴胀子涨落的非线性关系，其系数依赖曲率扰动在线性阶以上的定义方式，而对暴胀子涨落则被 ε^2 压低。最后，对任何由曲率扰动与和环境场算符对易的共轭动量定义的子系统，作者从等时压缩双谱导出退相干参数的下界。</p>
+  <h4>评价</h4>
+  <p>【创新点】指出边界项通过改变正则动量定义而改变“被迹掉什么”，并证明曲率扰动与其时间导数这对算符可消去边界歧义；给出无慢滚压低的 P_ζ(aH/k)^3 增长律与 5–6 e-fold 达到 1 的定量估计，以及由等时压缩双谱给出的普适下界。
+【局限性】计算限于单场暴胀、高斯有效纯度与一圈阶，截断取近视界动量；退相干系数依赖曲率扰动在线性阶以上的定义，说明结果对非线性定义约定敏感，摘要未给出多场或非高斯情形的推广。
+【对 Rao 的意义】与 P3（非绝热扰动/相对熵模对视界熵的有限波长响应）和 P1 的标量—张量纠缠方法直接相关：边界项—正则动量—迹掉自由度的链条正是高斯协方差方法中“子系统如何定义”的关键约定问题。</p>
+  <h4>🎓 Rao 可以学到什么</h4>
+  <p>核心可借用的恒等式是：二阶求解引力约束后，曲率扰动与其时间导数这对算符的边界贡献相消——这为 Rao 用高斯协方差算纠缠熵/纯度时选择算符对提供了判据。需警惕的约定差异：空间平坦规范下 ζ 与暴胀子涨落是非线性关系，系数依赖 ζ 的高阶定义，若 Rao 在 NYTG 不规则联络背景中沿用线性阶 ζ 定义，退相干/纠缠量会被边界项污染；另外“共轭动量与环境算符对易”是下界成立的前提。</p>
+  <h4>💡 推荐课题</h4>
+  <p>1) 与 P3 衔接：把“边界项改变正则动量 → 改变迹掉自由度”的诊断用于非绝热扰动模对视界熵的有限波长响应，检验相对熵模定义是否受三次边界项污染；第一步是在单场/两场暴胀作用量中写出三次边界项，计算其对相对熵模正则动量的修正并检查是否在算符对中抵消。</p><p>2) 与 P1 衔接：在 NYTG 不规则联络宇宙学中，用高斯协方差方法计算标量—张量纠缠时，先按本文路线二阶求解约束并检验边界项对所选算符对的抵消条件；第一步是写出该背景下的二次作用量与边界项，确定与 ζ 配对的动量是否与环境算符对易。</p>
+  <details class="abs-details"><summary>英文摘要原文</summary><p>arXiv:2612.25875v1 Announce Type: new Abstract: The equations of motion are insensitive to boundary terms in the action, yet such terms change the definition of the canonical momentum. In single-field inflation, a cubic boundary term mixes other Fourier modes into the canonical momentum of a given mode. Using this momentum to define the subsystem therefore changes which degrees of freedom are traced over, allowing boundary terms to dominate the loss of purity of a superhorizon curvature perturbation. To avoid this ambiguity, we instead compute the Gaussian effective purity of the curvature perturbation and its time derivative. By solving the gravitational constraints to second order, we show that the boundary contribution cancels for this pair of operators. The remaining one-loop decoherence parameter grows as $\mathcal{P}_\zeta(aH/k)^3$ without slow-roll suppression. For a momentum cutoff near the horizon, it reaches unity about five to six e-folds after horizon crossing. We trace this unsuppressed growth to the nonlinear relation between the curvature perturbation and the inflaton fluctuation in spatially flat gauge. Its coefficient depends on how the curvature perturbation is defined beyond linear order and is suppressed by $\epsilon^2$ for the inflaton fluctuation. Finally, for any subsystem defined by the curvature perturbation and a conjugate momentum that commutes with the environment field operators, we derive a lower bound on the decoherence parameter from the equal-time squeezed bispectrum.</p></details>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.25875" target="_blank" rel="noopener">arXiv:2612.25875</a></p>
+</div>
+</details></div>
+
+<div class="sec-head"><h2>📡 领域动态 · 修正引力宇宙学</h2></div><div class="papers">
+<details class="paper-card " id="radar-1">
+<summary>
+  <div class="card-body">
+    <div class="card-num">R1 · arXiv:2612.25739 · 修正引力宇宙学一般项</div>
+    <div class="card-title">Logarithmic non-Gaussianity in non-attractor constant-roll inflation</div>
+    <div class="card-title-cn">非吸引子常滚暴胀中的对数非高斯性</div>
+    <div class="card-authors">Yaobin Yang, Ying-li Zhang, Shuichiro Yokoyama</div>
+    <div class="card-oneline">💡 该文用 δN 形式证明非吸引子常滚暴胀中曲率扰动呈对数映射，产生指数重尾并破坏 Maldacena 一致性关系。</div>
+  </div>
+  <div class="c-side">
+    <span class="score s5">4.0</span>
+    <span class="rel rel-field">风向</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>非吸引子常滚暴胀因超视界演化不衰减，是产生原初黑洞（PBH）所需大振幅曲率扰动的候选机制；但此前对其非高斯性的分析多停留在线性或二次近似，缺少对完整非线性映射如何重塑概率分布的系统刻画，而 PBH 丰度对分布尾部极为敏感，因此值得做。作者在含非正则动能项的暴胀子模型中，用 δN 形式推导出曲率扰动 $R$ 的解析对数映射，证明连续超视界演化使 $R$ 的 PDF 出现指数重尾 $P(R)\propto \exp(-\beta R)$（$\beta>0$），从而增强大振幅扰动概率；同时得到局域型非高斯性，并指出其违反标准的 Maldacena 一致性关系。</p>
+<h4>评价</h4><p>【创新点】把非吸引子常滚阶段的连续超视界演化归结为 $R$ 的解析对数映射，直接给出指数重尾 $P(R)\propto\exp(-\beta R)$ 与对 Maldacena 一致性关系的违反，比以往二次近似更完整地刻画了尾部。
+【局限性】结论依赖 δN 形式与常滚这一特殊背景，非正则动能项的具体形式对 $\beta$ 的影响未在摘要中量化；未给出与 PBH 丰度观测约束的定量对照，也未讨论该一致性关系违反在单场框架下的可观测性。
+【对 Rao 的意义】现象学类，方法新意有限，但 δN 对数映射与指数尾的解析处理可迁移到 P3（非绝热扰动对视界熵的有限波长响应）中关于非线性扰动映射的讨论；与 Rao 的宇称破缺/手征谱主线无直接关联，同领域参考。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.25739" target="_blank" rel="noopener">arXiv:2612.25739</a></p>
+</div>
+</details></div>
+<div class="sec-head"><h2>🔑 名词推荐</h2><p class="sub">Kaluza-Klein</p></div><div class="papers">
+<details class="paper-card" id="kw-1">
+<summary>
+  <div class="card-body">
+    <div class="card-num">K1 · arXiv:2612.27028 · hep-th</div>
+    <div class="card-title">D-brane actions at order $(\alpha')^2$ from M-theory</div>
+    <div class="card-title-cn">从 M 理论导出 $(\alpha')^2$ 阶的 D-膜作用量</div>
+    <div class="card-authors">Federico Compagnin, Manki Kim, Andreas Schachner, Simon Schreyer</div>
+    <div class="card-oneline">💡 用 M 理论单圈计算导出 D3-膜上 $(\alpha')^2$ 阶玻色有效作用量，并给出 $RG_3^2$、$(
+abla F_5)G_3^2$、$G_3^4$ 的协变在壳表达式。</div>
+  </div>
+  <div class="c-side">
+    <span class="kw">关键词：Kaluza-Klein</span>
+  </div>
+</summary>
+<div class="detail">
+  <h4>速览</h4><p>IIB 型弦论中 D-膜的低能有效作用量在 $(\alpha')^2$ 阶包含曲率、$F_5$ 与 $G_3$ 通量的高阶耦合，这些项对通量紧化中的模稳定与 D-膜物理至关重要。此前这些耦合的模函数多由对偶性与超对称间接推断，缺少直接计算，尤其最大 $\mathrm{U}(1)_R$ 破缺项的具体系数与 CP 奇偶结构尚待确认。
+
+作者把 D3-膜描述为包裹二维环面的 M5-膜，在 M 理论中做单圈计算，得到相应振幅的普适 Schwinger 固有时表示。对 Kaluza–Klein 模求和确定模系数函数（含微扰与 D-瞬子贡献），费米零模在光锥规范下确定运动学张量。结果按 $\mathrm{U}(1)_R$ 荷组织，重现了此前由对偶与超对称推断的模函数，并对 $RG_3^2$、$(
+abla F_5)G_3^2$、$G_3^4$ 给出含 CP 偶与 CP 奇部分的协变在壳表达式。</p>
+<h4>评价</h4><p>【创新点】首次从 M 理论单圈直接导出 $(\alpha')^2$ 阶 D3-膜玻色作用量，用 KK 模求和与费米零模分别确定模函数与运动学张量，独立验证了此前由对偶/超对称推断的模函数，并补全了最大 $\mathrm{U}(1)_R$ 破缺项的 CP 奇偶结构。
+【局限性】计算限于单圈、光锥规范与玻色扇区，未涉及费米子耦合与更高阶 $(\alpha')^3$ 修正；协变表达式仅在壳成立，离壳与规范固定依赖未讨论。
+【对 Rao 的意义】属纯弦论/振幅形式技术，与引力热力学、修正引力主线无直接接口；仅在高维统一与 Kaluza–Klein 降维的雷达层有背景价值，同领域参考。</p>
+  <p class="src-link">原文链接：<a href="https://arxiv.org/abs/2612.27028" target="_blank" rel="noopener">arXiv:2612.27028</a></p>
+</div>
+</details></div>
+
+<div class="archives"><div class="archives-inner"><h3>📚 最近 6 天（滚动保留 6 天）</h3><div class="arc-list"><span class="arc-item arc-current">12月17日（今天）<span class="arc-count">4 篇</span></span><a class="arc-item" href="2026-12-16.html">12月16日<span class="arc-count">9 篇</span></a><a class="arc-item" href="2026-12-15.html">12月15日<span class="arc-count">9 篇</span></a><a class="arc-item" href="2026-12-14.html">12月14日<span class="arc-count">7 篇</span></a><a class="arc-item" href="2026-12-11.html">12月11日<span class="arc-count">4 篇</span></a><a class="arc-item" href="2026-12-10.html">12月10日<span class="arc-count">9 篇</span></a></div></div></div>
+
+<div class="footer">
+  由 Kimi 生成 · <a href="index.html">存档索引</a> · 2026年12月17日 · 数据来自 <a href="https://arxiv.org" target="_blank" rel="noopener">arxiv.org</a>
+</div>
+
+</body>
+</html>
